@@ -19,6 +19,7 @@ import {
   tierOf,
   type Tier,
 } from './logic';
+import { walkAudio } from '../audio/engine';
 import { shellHtml } from './shell';
 import { loadDay, loadPrefs, saveDay, savePrefs, type DayState } from './storage';
 import { ASSETS, WalkVFX } from './vfx';
@@ -28,7 +29,8 @@ const MAX_HINTS = 3;
 const MAX_FLAGS = 3;
 const SITE_URL = 'https://itailiors.github.io/walk/';
 const LAB_URL = 'https://itailiors.github.io/reharm-lab/';
-const WALK_BPM = 200;
+const WALK_BPM = 144;
+const TUT_MIDI: Record<string, number> = { C2: 36, E2: 40, G2: 43, 'E♭2': 39 };
 
 type Screen = 'tutorial' | 'play' | 'solved' | 'walked-off' | 'done';
 
@@ -341,6 +343,7 @@ export function startGame(root: HTMLElement): void {
     selected = nextEditable(cell);
     persist();
     render();
+    walkAudio.note(midi);
     vfx.pulseNotePlacement(cell, rowOf(midi), color);
   }
 
@@ -357,8 +360,9 @@ export function startGame(root: HTMLElement): void {
     document.querySelectorAll(`.walk-roll-cell[data-beat="${beat}"]`).forEach((c) => c.classList.add('is-playhead-col'));
   }
 
-  /** Silent for now: audio lands in the next step. */
+  /** Plays the line on screen (bass + Rhodes comp + pulse) while the playhead walks it. */
   function playLine(onDone?: () => void): void {
+    walkAudio.playLine({ line: displayLine(), chords, bpm: WALK_BPM });
     vfx.walkPlayhead(WALK_BPM, highlightCol, onDone);
   }
 
@@ -374,6 +378,7 @@ export function startGame(root: HTMLElement): void {
     selected = nextEditable(next.cell);
     persist();
     render();
+    walkAudio.note(next.midi);
     vfx.pulseNotePlacement(next.cell, rowOf(next.midi), '#FFC53D');
     const name = nameOf(puzzle.solution, next.cell);
     toast(`💡 Bar ${barOf(next.cell) + 1}, beat ${beatOf(next.cell) + 1}: <strong>${formatAcc(name)}</strong>`);
@@ -415,6 +420,7 @@ export function startGame(root: HTMLElement): void {
       day.tier = 'walked-off';
       persist();
       render();
+      walkAudio.reject();
       vfx.stumbleRuleBreak(beatOf(first.cell) + barOf(first.cell) * 4, rowOf(day.take[first.cell] ?? win.lo));
       busy = true;
       window.setTimeout(() => {
@@ -427,6 +433,7 @@ export function startGame(root: HTMLElement): void {
     }
     persist();
     render();
+    walkAudio.reject();
     const m = day.take[first.cell];
     vfx.stumbleRuleBreak(first.cell, m === null ? 0 : rowOf(m));
     const left = MAX_TAKES - day.takesUsed;
@@ -459,6 +466,7 @@ export function startGame(root: HTMLElement): void {
     $('modal-toggle-dots').textContent = prefs.dots ? 'ON' : 'OFF';
     $('modal-toggle-contrast').textContent = prefs.highContrast ? 'ON' : 'OFF';
     $('modal-toggle-reduced').textContent = prefs.reducedMotion ? 'ON' : 'OFF';
+    walkAudio.setMuted(prefs.muted);
     savePrefs(prefs);
   }
 
@@ -488,6 +496,9 @@ export function startGame(root: HTMLElement): void {
   }
 
   // ---- events ----
+  // Audio must be unlocked inside a tap (iOS); any press or key does it, and it is idempotent.
+  document.addEventListener('pointerdown', () => walkAudio.unlock(), true);
+  document.addEventListener('keydown', () => walkAudio.unlock(), true);
   gridEl.addEventListener('click', (e) => {
     const cell = (e.target as HTMLElement).closest<HTMLElement>('.walk-roll-cell');
     if (!cell || screen !== 'play' || busy) return;
@@ -555,6 +566,7 @@ export function startGame(root: HTMLElement): void {
   });
   document.querySelectorAll<HTMLElement>('.walk-tut-key').forEach((k) =>
     k.addEventListener('click', () => {
+      walkAudio.note(TUT_MIDI[k.dataset.tutNote ?? ''] ?? 36);
       if (k.dataset.tutNote !== TUT_STEPS[tutStep]?.target) return;
       tutStep++;
       renderTutorial();

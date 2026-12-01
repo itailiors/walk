@@ -13,7 +13,7 @@ Ship WALK, the 5th Reharm Daily game: a daily walking-bass logic puzzle (4 bars,
 
 ## Next 3 steps
 1. Read Itai's paper-test notes; tune templates/clue counts if days feel like arithmetic or too easy (then `npm run paper`).
-2. Audio: Web Audio bass pluck, EP comp from STEPWISE src/audio/synth.ts, ride; iOS audioSession unlock. Wire into `playLine`/`walkIt` in src/ui/game.ts (playhead is silent today; mute pref already stored).
+2. Audio is done (src/audio/engine.ts, Reharm Rhodes samples). Listen once on a phone (iOS silent switch) and tune mix levels if needed.
 3. `daily:v1:walk` record + streak (Done panel shows no streak yet), PNG share card, create itailiors/walk, Pages, hub entry, set LAUNCH_EPOCH.
 
 ## Decisions and why
