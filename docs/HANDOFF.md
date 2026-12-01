@@ -23,7 +23,7 @@ Ship WALK, the 5th Reharm Daily game: a daily walking-bass logic puzzle (4 bars,
 - Saturday (≤ 1 tag) only samples target lines with ≥ 3 distance-forced approaches; otherwise it took up to 35 re-rolls.
 - Greedy clue search caps tags at 3 (all 4 on Monday) so the lesson guard holds; prune pass then removes redundant clues; extra pins (Mon +2, Tue/Wed/Sun +1) avoid the featured bar.
 - An approach note that is a tone of the current bar's chord is spelled as that chord tone (B♭ under B♭maj7); otherwise SUB = flat, LEAD = leading tone. Reveal shows "(X)" only when the bar itself is that dominant/°7.
-- LAUNCH_EPOCH in src/engine/date.ts is a placeholder (2026-12-15); set it on launch day. The golden snapshot starts there too.
+- LAUNCH_EPOCH in src/engine/date.ts is 2026-12-04 (Fri, launch day, set 2026-12-01); the golden snapshot starts there too. TAVDLE stays in the backlog, not made.
 - Paper days are written by a vitest file (scripts/*.paper.ts via vitest.paper.config.ts) because Node can't run the extensionless TS imports directly.
 
 ## Gotchas

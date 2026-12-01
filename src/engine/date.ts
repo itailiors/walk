@@ -1,8 +1,8 @@
 // Date keys are the player's LOCAL calendar day (YYYY-MM-DD), like the hub and the other games.
 // Everything after that is pure calendar math on the key (parsed as UTC), so DST never skews it.
 
-/** Puzzle #1. Placeholder until launch day is decided. */
-export const LAUNCH_EPOCH = '2026-12-15';
+/** Puzzle #1: launch day (Fri 2026-12-04). */
+export const LAUNCH_EPOCH = '2026-12-04';
 const DAY_MS = 86_400_000;
 
 export function localDateKey(now: Date = new Date()): string {
