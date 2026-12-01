@@ -1,0 +1,39 @@
+/* Layout glue only: lets the design shell fill a real phone screen and adds the loop-bar tag slot.
+   Visuals stay in design/. */
+#app {
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.walk-shell,
+.walk-shell[data-viewport] {
+  width: min(100vw, 440px);
+  height: min(100dvh, 900px);
+  margin: 0 auto;
+}
+
+.walk-safe-top {
+  height: max(6px, env(safe-area-inset-top, 0px));
+}
+.walk-safe-bottom {
+  height: max(6px, env(safe-area-inset-bottom, 0px));
+}
+
+/* Tag for bar 4 → bar 1 (the loop) sits at the right edge of the lane. */
+.walk-bar-tag[data-barline="4"] {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.walk-panel-meta {
+  font-family: var(--walk-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--walk-ink-muted);
+}
+
+button:disabled {
+  opacity: 0.45;
+}
