@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>WALK · Reharm Daily</title>
     <link rel="icon" type="image/svg+xml" href="./assets/svg/favicon.svg" />
+    <!-- Same families as design/tokens.css. Loaded here too because the bundler moves that @import
+         below other rules, where browsers ignore it. Noto Sans Symbols 2 / Noto Music keep ♭ ♯ ↘ ↗
+         from falling back to other glyphs or emoji on Windows. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Music&family=Noto+Sans+Symbols+2&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    />
   </head>
   <body>
     <div id="app"></div>

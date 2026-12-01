@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generatePuzzle } from '../src/engine/generator';
-import { countdownText, keyLayout, shareText, tierOf } from '../src/ui/logic';
+import { countdownText, dailyDone, flagPlacements, flagText, keyLayout, qwertyMap, shareText, tierOf } from '../src/ui/logic';
 
 describe('keyLayout', () => {
   it('matches the design for B♭1–D♭3', () => {
@@ -54,5 +54,45 @@ describe('tiers and share text', () => {
   });
   it('formats the countdown to local midnight', () => {
     expect(countdownText(new Date(2026, 11, 1, 23, 59, 58))).toBe('00:00:02');
+  });
+});
+
+describe('desktop controls and roll flags', () => {
+  it('maps QWERTY keys like the design legend (Z–. whites, A–; blacks)', () => {
+    const map = qwertyMap(34, 49);
+    expect(map.get('KeyZ')).toBe(35);
+    expect(map.get('Period')).toBe(48);
+    expect(map.get('KeyA')).toBe(34);
+    expect(map.get('KeyD')).toBe(37);
+    expect(map.get('KeyF')).toBe(39);
+    expect(map.get('KeyH')).toBe(42);
+    expect(map.get('Semicolon')).toBe(49);
+  });
+  it('places flags inside the roll and off each other', () => {
+    const rows = 16;
+    expect(flagPlacements([{ beat: 11, row: 6 }, { beat: 12, row: 0 }, { beat: 13, row: 7 }], rows)).toEqual([
+      '',
+      'is-below',
+      'is-clamp-right',
+    ]);
+    expect(flagPlacements([{ beat: 0, row: 5 }], rows)).toEqual(['is-clamp-left']);
+    expect(flagPlacements([{ beat: 15, row: 4 }], rows)).toEqual(['is-above-right']);
+    expect(flagPlacements([{ beat: 5, row: 3 }, { beat: 6, row: 4 }], rows)).toEqual(['', 'is-below']);
+  });
+  it('shortens rule labels for the roll', () => {
+    expect(flagText('LEAP', 'LEAP 7 st')).toBe('✗ 7 st');
+    expect(flagText('NOT_AN_APPROACH', 'NOT AN APPROACH')).toBe('✗ APPROACH');
+  });
+  it('counts only today’s finished Reharm Daily records', () => {
+    const done = dailyDone(
+      [
+        { gameId: 'stepwise', dateKey: '2026-12-18', status: 'done' },
+        { gameId: 'mend', dateKey: '2026-12-17', status: 'done' },
+        { gameId: 'reharm', dateKey: '2026-12-18', status: 'playing' },
+        null,
+      ],
+      '2026-12-18',
+    );
+    expect([...done]).toEqual(['stepwise']);
   });
 });

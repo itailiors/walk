@@ -1,33 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <!-- ★ PURE WALK (1st take, no hints, chord dots OFF) -->
-  <symbol id="stamp-pure" viewBox="0 0 180 48">
-    <rect x="2" y="2" width="176" height="44" rx="10" fill="#E01B6D" stroke="#9E0F4B" stroke-width="2.5"/>
-    <rect x="6" y="6" width="168" height="36" rx="7" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-dasharray="4 3"/>
-    <path d="M26 14L28.9 20.1L35.6 21L30.7 25.6L31.9 32.3L26 29.1L20.1 32.3L21.3 25.6L16.4 21L23.1 20.1L26 14Z" fill="#FFFFFF"/>
-    <text x="44" y="29" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.1">PURE WALK</text>
+  <symbol id="stamp-pure" viewBox="0 0 156 32">
+    <rect x="1" y="1" width="154" height="30" rx="8" fill="#E01B6D" stroke="#9E0F4B" stroke-width="1.5"/>
+    <path d="M17 8.8L19.1 13.2L23.9 13.8L20.4 17.2L21.3 22L17 19.7L12.7 22L13.6 17.2L10.1 13.8L14.9 13.2L17 8.8Z" fill="#FFFFFF"/>
+    <text x="30" y="20" fill="#FFFFFF" font-family="Syne, Space Grotesk, system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.9">PURE WALK</text>
   </symbol>
 
   <!-- ✓ FIRST TAKE -->
-  <symbol id="stamp-first" viewBox="0 0 180 48">
-    <rect x="2" y="2" width="176" height="44" rx="10" fill="#1B8A4B" stroke="#0F522C" stroke-width="2.5"/>
-    <rect x="6" y="6" width="168" height="36" rx="7" fill="none" stroke="#FFFFFF" stroke-opacity="0.35"/>
-    <path d="M18 24.5L23.5 30L35 18.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <text x="46" y="29" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.0">FIRST TAKE</text>
+  <symbol id="stamp-first" viewBox="0 0 156 32">
+    <rect x="1" y="1" width="154" height="30" rx="8" fill="#E6F6EC" stroke="#1B8A4B" stroke-width="1.5"/>
+    <path d="M12 16.2L15.6 19.8L23 12.2" stroke="#1B8A4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="30" y="20" fill="#0F522C" font-family="Syne, Space Grotesk, system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">FIRST TAKE</text>
   </symbol>
 
   <!-- ↻ WALKED IN (2nd or 3rd take) -->
-  <symbol id="stamp-solved" viewBox="0 0 180 48">
-    <rect x="2" y="2" width="176" height="44" rx="10" fill="#7A352C" stroke="#381713" stroke-width="2.5"/>
-    <rect x="6" y="6" width="168" height="36" rx="7" fill="none" stroke="#E5B4A8" stroke-opacity="0.45"/>
-    <path d="M31 19A8 8 0 1 0 33 27M31 19H25M31 19V13" stroke="#FAF8F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <text x="46" y="29" fill="#FAF8F4" font-family="system-ui, sans-serif" font-weight="800" font-size="14.5" letter-spacing="1.0">WALKED IN</text>
+  <symbol id="stamp-solved" viewBox="0 0 156 32">
+    <rect x="1" y="1" width="154" height="30" rx="8" fill="#F4ECEA" stroke="#7A352C" stroke-width="1.5"/>
+    <path d="M21 12.6A5.6 5.6 0 1 0 22.4 18M21 12.6H16.8M21 12.6V8.6" stroke="#7A352C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="30" y="20" fill="#52241E" font-family="Syne, Space Grotesk, system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">WALKED IN</text>
   </symbol>
 
   <!-- ✗ WALKED OFF (Failed after 3 takes) -->
-  <symbol id="stamp-walked-off" viewBox="0 0 180 48">
-    <rect x="2" y="2" width="176" height="44" rx="10" fill="#FDEBEC" stroke="#C82333" stroke-width="2.5"/>
-    <rect x="6" y="6" width="168" height="36" rx="7" fill="none" stroke="#C82333" stroke-opacity="0.3" stroke-dasharray="5 3"/>
-    <path d="M19 18L31 30M31 18L19 30" stroke="#C82333" stroke-width="3.2" stroke-linecap="round"/>
-    <text x="44" y="29" fill="#7D111C" font-family="system-ui, sans-serif" font-weight="800" font-size="14.5" letter-spacing="1.0">WALKED OFF</text>
+  <symbol id="stamp-walked-off" viewBox="0 0 156 32">
+    <rect x="1" y="1" width="154" height="30" rx="8" fill="#FDEBEC" stroke="#C82333" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <path d="M13 11.5L21 19.5M21 11.5L13 19.5" stroke="#C82333" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="29" y="20" fill="#7D111C" font-family="Syne, Space Grotesk, system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">WALKED OFF</text>
   </symbol>
 </svg>

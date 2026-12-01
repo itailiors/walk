@@ -22,8 +22,32 @@ Everything fits inside `844px` with generous touch ergonomics (`keys ≥ 44px`, 
 Compact media rule (`max-height: 680px` / `max-width: 374px`) tightens chrome while keeping every touch target `≥ 44px`:
 - Bridge `38px` · Header `40px` · Chord Row `28px` · Tag Lane `22px` · Roll `flex: 1` (~`342px`, `20px` per pitch row + `20px` footer) · Toolbar `28px` · Keyboard `78px` (white keys `68px`, black keys **`45px` ≥ 44px**) · Dock `54px` (buttons `44px`). Total = `640px`.
 
-### C. Desktop (`≥ 768px` — Centered Concrete Stage)
-- Centered `420px` phone-proportion play column (`max-height: 860px`) elevated over a subtle poured-concrete backdrop with soft drop shadow, preserving identical bar/beat alignment, keyboard proportions, and zero-scroll play.
+### C. Desktop Studio (`≥ 960px`, primary target `1280×800` — Zero Vertical Scroll)
+- Centered `1120px` two-column DAW-like concrete studio (`height: min(760px, calc(100dvh - 32px))`), matching STEPWISE/REHARM/MEND polish:
+  - **Left Instrument Column (`minmax(0, 1fr)`, ~750px):**
+    - Airy Chord Row (`36px`) + Dedicated Barline Tag Lane (`23px`)
+    - Wide Recessed Asphalt Roll (`flex: 1`, ~410px tall, generous beat columns)
+    - Full Rosewood Keyboard Strip (`112px` tall) with subtle QWERTY keycaps (`Z–.` / `A–;`). Remains visible & auditionable even on `solved` / `done`.
+  - **Right Studio Inspector Rail (`320px` fixed):**
+    - **During Play:** Selected Beat Card (`Bar X · Beat Y`, chord tones, rule cue, `◀`/`▶`/`Hear bar`/`Clear`), Takes & Action Card (`3 takes` pips, `Hint`, inline hint callout, full-width `WALK IT` CTA), and Assists & Clues Card (`Dots`, `High-contrast`, 4-item legend).
+    - **During Outcome / Done:** Editorial Result Card (inline slim SVG stamp, reharm summary or A/B toggle + broken rule chips, `Hear it again` / `Hear A/B` + `Share`), authentic **Reharm Lab parchment card** (`#FBF3DF`, `#1E2A78` ink, `#A52213` `Open Lab ↗`), midnight countdown, and authentic **`Up next on today's sheet`** card.
+
+```
++-------------------------------------------------------------------------+
+| ← Reharm Daily                                     2/5 today ● ● ○ ○ ○  | (38px)
+| WALK  [#4 · Fri · Tritone sub]        ←/→ Beat · ↑/↓ Pitch  [?]  [🔇]   | (46px)
++---------------------------------------------------+---------------------+
+|      Cmaj7      A7        Dm7        D♭7          | SELECTED BEAT       |
+|              [✓↘SUB]                              | Bar 3 · Beat 2 [Dm7]|
+| +-----------------------------------------------+ | D · F · A · C       |
+| | D♭3 |                                         | | [◀][▶][▶Hear][Clear]|
+| | ... |      (wide recessed asphalt roll)       | +---------------------+
+| |  C2 |                                         | | ●●● 3 takes  [💡 3] |
+| +-----------------------------------------------+ | [  WALK IT   10/16 ]|
+| +-----------------------------------------------+ +---------------------+
+| | [B♭1][B1][C2●] ... rosewood keybed ... [C3][D♭]| | Dots: ON · HC: OFF  |
++---------------------------------------------------+---------------------+
+```
 
 ---
 

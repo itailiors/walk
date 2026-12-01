@@ -50,9 +50,9 @@ Toggle these attributes on the top-level `#walk-app` container:
 
 ## 4. Component-Level Selectors & Attributes
 
-### A. Bridge Strip (`#walk-bridge`)
-- `#walk-bridge-back`: Anchor back to Reharm Daily hub (`← Reharm Daily`).
-- `#walk-bridge-status`: Pill displaying `"Daily sheet"` while `play`/`tutorial`, and `"WALK done"` while `solved`/`walked-off`/`done`.
+### A. Bridge Strip (`#walk-bridge.daily-bridge-bar`)
+- `#walk-bridge-back.daily-back-link`: Anchor back to Reharm Daily hub (`← Reharm Daily` in `--bridge-accent`).
+- `#walk-bridge-status`: Tabular count `"2/5 today"` while playing, `"WALK done · 3/5"` when finished, paired with `.daily-mini-dots`.
 
 ### B. Chord Row (`#walk-chord-row`) & Dedicated Tag Lane (`#walk-tag-lane`)
 - Keep both rows strictly stacked vertically (never overlap tags onto chord labels!).
@@ -63,32 +63,35 @@ Toggle these attributes on the top-level `#walk-app` container:
 - `.walk-bar-tag[data-barline="1|2|3|4"][data-dir="sub|lead"]`:
   - Set `data-tag-state="pending" | "satisfied" | "broken"` (toggles arrow-only vs `✓ ↘ SUB` vs `✗ ↘ SUB`).
 
-### C. Piano Roll (`#walk-roll-grid`, `#walk-roll-notes`, `#walk-roll-svg`)
-- Rows: `12–17` pitch rows top-to-bottom (`#walk-roll-grid` sets `--walk-pitch-rows: <N>`).
-- Beat columns: `16` columns (`beat="0..15"`).
+### C. Piano Roll (`#walk-roll-grid`, `#walk-roll-notes`, `#walk-roll-svg`, `#walk-roll-footer`)
+- Rows: `12–17` pitch rows top-to-bottom (`#walk-roll-grid` sets `--walk-pitch-rows: <N>`, `#walk-roll-svg` sets `viewBox="0 0 1600 ${N * 100}"` with `vector-effect="non-scaling-stroke"`).
+- Beat columns: `16` columns (`beat="0..15"`), each cell tagged `role="gridcell"` with `aria-label="Bar X beat Y, pitch, state"`.
 - **Cursor / Selection**:
-  - Set `data-selected-beat="0..15"` on `#walk-app` or toggle `.is-selected-col` on the column's grid cells and `.is-active` on `.walk-beat-num[data-beat]`.
-- **Note Chips (`.walk-note[data-beat][data-row]`)**:
+  - Toggle `.is-selected-col` on the active column's grid cells, `.is-selected-beat` on its `.walk-note`, and `.is-active` on the clickable `.walk-beat-num[data-beat]` button in `#walk-roll-footer` (where `#walk-playhead` docks).
+- **Note Chips (`.walk-note[data-beat][data-row]`) & Interval Pills (`.walk-interval-pill`)**:
   - Set `data-state`:
     - `"player"` — Chalk pill (`#FAF8F4`)
-    - `"pinned"` — Rosewood square bevel + `◆`
-    - `"hint"` — Hint reveal badge (`💡` + amber-gold rim)
-    - `"broken"` — Fail ring + attached rule tag (`.walk-rule-flag`, e.g., `"✗ LEAP 7 st"`)
-    - `"approach-solved"` — Luminous magenta pill (`#FF4D97`) on Beat 4s when solved
+    - `"pinned"` — Rosewood square bevel + `◆` + pitch letter (e.g. `◆G`)
+    - `"hint"` — Hint reveal badge (amber-gold rim)
+    - `"broken"` — Fail ring + attached rule tag (`.walk-rule-flag`, e.g., `"✗ 7 st"`)
+    - `"approach-solved"` — AA-compliant magenta pill (`#E01B6D`) with `#FF4D97` halo on Beat 4s when solved
+  - Interval numbers render as unstretched circular HTML `.walk-interval-pill` overlays (`z-index: 35`, above notes).
   - **Spelling rule:** Wrap every `♭`/`♯` inside `.walk-note` and pitch-axis labels with `<span class="walk-acc">`.
 
-### D. Keyboard Strip (`#walk-keyboard`)
+### D. Keyboard Strip, Action Hooks & Two-Column Desktop Rail
 - Keys carry `.walk-key[data-midi][data-note][data-key-type="white|black"]`.
-- Set `data-key-state="idle" | "pressed" | "chord-tone" | "hint" | "wrong"`.
-- Note: `.walk-key-dot` is automatically visible when `data-dots="on"` and `data-chord-tone="true"` on the key.
+- Set `data-key-state="idle" | "pressed" | "chord-tone" | "hint" | "wrong"` and `disabled` / `data-out-of-window="true"` for out-of-window keys.
+- Note: `.walk-key-dot` is automatically visible when `data-dots="on"` and `data-chord-tone="true"` on the key. `.walk-key-qwerty` (`aria-hidden="true"`) shows desktop keycap hints (`Z–.` / `A–;`) and is hidden on mobile (`<= 959px`).
 - Minimum height invariant: all keys maintain `≥ 44px` height on `390×844` AND `360×640`.
+- Shared buttons use `[data-action]` (`prev-beat`, `next-beat`, `hear-bar`, `clear-beat`, `hint`, `walk-it`, `hear-again`, `hear-ab`, `open-share`) and `[data-ab-btn="yours|right"]` so both the **Desktop Inspector Rail** (`.walk-inspector-rail`) and **Mobile Dock/Panels** (`.walk-mobile-dock`, `.walk-mobile-panel`) stay synchronized automatically.
+- Dynamic readouts synced across desktop & mobile: `[data-cta-count]`, `[data-hint-count]`, `[data-takes-caption]`, `[data-stamp-pill]`, `[data-score-summary]`, `[data-countdown]`, `#rail-hint-callout`, `#mobile-hint-callout`, plus `#rail-beat-title`, `#rail-chord-pill`, `#rail-chord-tones`, and `#rail-beat-rule`.
 
 ### E. One-Shot VFX Trigger Classes & JS Hooks (`WalkVFXEngine`)
 In `design/preview.js`, all Canvas + SVG motion effects are encapsulated inside `WalkVFXEngine` (zero game rules). Claude Code can port `WalkVFXEngine` to `src/vfx/WalkVFXEngine.ts` and call:
-- `vfx.pulseNotePlacement(beat, row, isPin)` — spawns chalk-dust burst on the placed beat cell
-- `vfx.walkPlayhead(bpm, onBeatStep)` — steps footprints across beats `0..15` with downward footstep press (or stepped column highlight when reduced motion is active)
-- `vfx.leanApproach(beat, direction)` — leans beat-4 approach chip slightly toward next downbeat (`sub` = down-right, `lead` = up-right)
-- `vfx.tickTag(barlineIdx, state)` — pops `✓` or `✗` on `.walk-bar-tag[data-barline]`
-- `vfx.stumbleRuleBreak(beat)` — triggers single `320ms` horizontal stumble on `#walk-roll-wrap` + red/orange spark burst at `beat`
-- `vfx.animateSolveStroke()` — draws continuous `#FF4D97` polyline across all 16 beats (`stroke-dashoffset` → `0`) and reveals `.walk-implied-chip` staggered per bar
-- `vfx.popStamp()` — stamp slam entrance on `#walk-result-stamp`
+- `vfx.pulseNotePlacement(beat, row, isPinOrColor)` — spawns chalk-dust burst on the placed beat cell
+- `vfx.walkPlayhead(bpm, onBeatStep, onDone)` — steps footprints along `#walk-roll-footer` across beats `0..15` while pulsing beat-4 `.walk-implied-chip.is-reharm-pulse` (or stepped highlight when reduced motion is active)
+- `vfx.leanApproach(beat?, direction?)` — leans beat-4 approach chip slightly toward next downbeat (`sub` = down-right, `lead` = up-right)
+- `vfx.tickTag(barlineIdx, tagState)` — pops `✓` or `✗` on `.walk-bar-tag[data-barline]`
+- `vfx.stumbleRuleBreak(beat, row)` — triggers single `320ms` horizontal stumble on `#walk-roll-wrap` + red/orange spark burst at `(beat, row)`
+- `vfx.animateSolveStroke()` — draws continuous `#FF4D97` polyline across all 16 beats (`stroke-dashoffset` → `0`) and reveals `.walk-implied-chip`
+- `vfx.popStamp()` — stamp slam entrance on `.walk-stamp-pill`

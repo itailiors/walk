@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WALK — Visual Prototype &amp; VFX Lab</title>
+  <title>WALK — Daylight Sidewalk Studio</title>
   <link rel="icon" type="image/svg+xml" href="../public/assets/svg/favicon.svg" />
   <link rel="stylesheet" href="./preview.css" />
 </head>
 <body>
   <div class="lab-shell">
     <!-- ====================================================================
-         DESIGN LAB CONTROL DECK & JUICE/VFX TRIGGER BAR
+         COMPACT STUDIO LAB BAR (Hidden via ?clean=1, Collapsible for VFX)
          ==================================================================== -->
-    <section class="lab-panel" aria-label="Visual Prototype Controls">
+    <section id="lab-panel" class="lab-panel" aria-label="Visual Prototype Controls">
       <div class="lab-row">
         <div class="lab-group">
           <span class="lab-label">Screen</span>
@@ -20,45 +20,45 @@
           <button type="button" class="lab-btn is-active" data-screen-btn="play">Mid-Play</button>
           <button type="button" class="lab-btn" data-screen-btn="solved">Solved</button>
           <button type="button" class="lab-btn" data-screen-btn="walked-off">Walked Off</button>
-          <button type="button" class="lab-btn" data-screen-btn="done">Done / Locked</button>
+          <button type="button" class="lab-btn" data-screen-btn="done">Done</button>
         </div>
 
         <div class="lab-group">
-          <span class="lab-label">Viewport</span>
-          <button type="button" class="lab-btn is-active" data-viewport-btn="390x844">390×844</button>
+          <span class="lab-label">Device</span>
+          <button type="button" class="lab-btn is-active" data-viewport-btn="desktop">Desktop</button>
+          <button type="button" class="lab-btn" data-viewport-btn="390x844">390×844</button>
           <button type="button" class="lab-btn" data-viewport-btn="360x640">360×640</button>
-          <button type="button" class="lab-btn" data-viewport-btn="desktop">Desktop</button>
         </div>
 
         <div class="lab-group">
-          <span class="lab-label">Assists &amp; Prefs</span>
           <button type="button" class="lab-btn" id="toggle-dots">Dots: ON</button>
           <button type="button" class="lab-btn" id="toggle-contrast">Contrast: Normal</button>
           <button type="button" class="lab-btn" id="toggle-reduced">Reduced Motion: OFF</button>
+          <button type="button" class="lab-btn" id="toggle-lab-vfx">VFX Bar ▾</button>
         </div>
       </div>
 
-      <div class="lab-row">
+      <div class="lab-row lab-vfx-row">
         <div class="lab-group">
-          <span class="lab-label">Juice &amp; VFX Triggers</span>
+          <span class="lab-label">Juice &amp; VFX</span>
           <button type="button" class="lab-btn is-vfx" data-vfx="place-note">Chalk Tap</button>
           <button type="button" class="lab-btn is-vfx" data-vfx="walk-playhead">Walk Playhead</button>
           <button type="button" class="lab-btn is-vfx" data-vfx="approach-lean">Approach Lean</button>
           <button type="button" class="lab-btn is-vfx" data-vfx="tag-tick">Tag Tick (✓)</button>
           <button type="button" class="lab-btn is-vfx" data-vfx="rule-stumble">Rule Stumble (✗)</button>
           <button type="button" class="lab-btn is-vfx" data-vfx="take-lost">Take Lost</button>
-          <button type="button" class="lab-btn is-vfx" data-vfx="hint-reveal">Hint Reveal (💡)</button>
-          <button type="button" class="lab-btn is-accent" data-vfx="solve-reveal">Solve Stroke + Reharm</button>
+          <button type="button" class="lab-btn is-vfx" data-vfx="hint-reveal">Hint (💡)</button>
+          <button type="button" class="lab-btn is-accent" data-vfx="solve-reveal">Solve + Reharm</button>
           <button type="button" class="lab-btn is-vfx" data-vfx="walked-off">Walked Off</button>
           <button type="button" class="lab-btn is-vfx" data-vfx="cycle-stamp">Cycle Stamp</button>
           <button type="button" class="lab-btn is-vfx" data-vfx="open-share">Share Card</button>
-          <button type="button" class="lab-btn is-vfx" data-vfx="open-help">Help Sheet</button>
+          <button type="button" class="lab-btn is-vfx" data-vfx="open-help">Help</button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         PHONE / GAME SHELL (390x844 primary target, zero scroll)
+         APP SHELL (Two-Column Desktop Studio default, 390x844 / 360x640 Phone)
          ==================================================================== -->
     <main class="lab-stage">
       <div
@@ -66,12 +66,12 @@
         class="walk-shell"
         data-screen="play"
         data-modal="none"
-        data-viewport="390x844"
+        data-viewport="desktop"
         data-take="1"
         data-takes-left="3"
         data-tier="pure"
         data-ab="yours"
-        data-muted="true"
+        data-muted="false"
         data-dots="on"
         data-contrast="normal"
         data-reduced-motion="false"
@@ -79,306 +79,482 @@
         <div class="walk-safe-top"></div>
 
         <!-- 38px Reharm Daily Bridge Strip -->
-        <nav id="walk-bridge" class="walk-bridge" aria-label="Reharm Daily navigation">
-          <a id="walk-bridge-back" class="walk-bridge-back" href="#daily-hub">
-            <svg width="14" height="14" aria-hidden="true"><use href="../public/assets/svg/icons.svg#icon-back"></use></svg>
+        <nav id="walk-bridge" class="daily-bridge-bar" aria-label="Reharm Daily navigation">
+          <a id="walk-bridge-back" class="daily-back-link" href="#daily-hub">
+            <span aria-hidden="true">←</span>
             <span>Reharm Daily</span>
           </a>
-          <span id="walk-bridge-status" class="walk-bridge-pill">Daily sheet</span>
+          <a class="daily-ritual-mini" href="#daily-hub" aria-label="Daily progress">
+            <span id="walk-bridge-status">2/5 today</span>
+            <span class="daily-mini-dots" aria-hidden="true">
+              <i class="is-done"></i><i class="is-done"></i><i></i><i></i><i></i>
+            </span>
+          </a>
         </nav>
 
-        <!-- Header -->
+        <!-- Studio Header -->
         <header id="walk-header" class="walk-header">
           <div class="walk-header-brand">
             <img class="walk-wordmark-img" src="../public/assets/svg/logo-wordmark.svg" alt="WALK" />
-            <span id="walk-puzzle-meta" class="walk-puzzle-meta">#4 · Fri · Tritone sub</span>
+            <span id="walk-puzzle-meta" class="walk-puzzle-pill">#4 · Fri · Tritone sub</span>
+            <span class="walk-done-lock-pill">Locked for today</span>
           </div>
           <div class="walk-header-actions">
             <button type="button" id="btn-help" class="walk-icon-btn" aria-label="How to play">
-              <svg width="16" height="16"><use href="../public/assets/svg/icons.svg#icon-help"></use></svg>
+              <svg width="18" height="18"><use href="../public/assets/svg/icons.svg#icon-help"></use></svg>
             </button>
-            <button type="button" id="btn-mute" class="walk-icon-btn" aria-label="Toggle mute">
-              <svg width="16" height="16"><use id="mute-icon-use" href="../public/assets/svg/icons.svg#icon-sound-off"></use></svg>
+            <button type="button" id="btn-mute" class="walk-icon-btn" data-muted-active="false" aria-label="Sound on">
+              <svg width="18" height="18"><use id="mute-icon-use" href="../public/assets/svg/icons.svg#icon-sound-on"></use></svg>
             </button>
           </div>
         </header>
 
-        <!-- Row 1: Chord Symbols + Solved Implied Chips (Zero tag overlap) -->
-        <div id="walk-chord-row" class="walk-chord-row" aria-label="Chord progression">
-          <div class="walk-axis-corner" aria-hidden="true"></div>
+        <!-- Two-Column Desktop Workspace (Collapses cleanly on Mobile) -->
+        <div class="walk-workspace">
+          <!-- ================================================================
+               LEFT COLUMN: Chords + Tag Lane + Asphalt Roll + Rosewood Keys
+               ================================================================ -->
+          <div class="walk-instrument-col">
+            <!-- Row 1: Chord Symbols + Implied Sub Chips -->
+            <div id="walk-chord-row" class="walk-chord-row" aria-label="Chord progression">
+              <div class="walk-axis-corner" aria-hidden="true"></div>
 
-          <div class="walk-chord-col" data-bar="0">
-            <span class="walk-implied-chip">B<span class="walk-acc">♭</span>7</span>
-            <div class="walk-chord-symbol"><span class="walk-chord-root">C</span><span class="walk-chord-qual">maj7</span></div>
-          </div>
-
-          <div class="walk-chord-col" data-bar="1">
-            <span class="walk-implied-chip">E<span class="walk-acc">♭</span>7</span>
-            <div class="walk-chord-symbol"><span class="walk-chord-root">A</span><span class="walk-chord-qual">7</span></div>
-          </div>
-
-          <div class="walk-chord-col is-active" data-bar="2">
-            <span class="walk-implied-chip">C°7</span>
-            <div class="walk-chord-symbol"><span class="walk-chord-root">D</span><span class="walk-chord-qual">m7</span></div>
-          </div>
-
-          <div class="walk-chord-col" data-bar="3">
-            <span class="walk-implied-chip is-sub-bar">(D<span class="walk-acc">♭</span>)</span>
-            <div class="walk-chord-symbol"><span class="walk-chord-root">D<span class="walk-acc">♭</span></span><span class="walk-chord-qual">7</span></div>
-          </div>
-        </div>
-
-        <!-- Row 2: Dedicated Barline Tag Lane -->
-        <div id="walk-tag-lane" class="walk-tag-lane" aria-label="Approach tags">
-          <div class="walk-bar-tag" data-barline="1" data-dir="sub" data-tag-state="satisfied">
-            <span class="tag-status-glyph">✓</span>
-            <span class="tag-arrow">↘</span>
-            <span class="tag-word">SUB</span>
-          </div>
-        </div>
-
-        <!-- Recessed Asphalt Piano Roll -->
-        <section id="walk-roll-wrap" class="walk-roll-wrap" aria-label="16-beat walking bass piano roll">
-          <div class="walk-roll-plot">
-            <div id="walk-roll-grid" class="walk-roll-grid"></div>
-            <svg id="walk-roll-svg" class="walk-roll-svg" viewBox="0 0 1600 1600" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <div id="walk-roll-notes" class="walk-roll-notes"></div>
-            <canvas id="walk-vfx-canvas" class="walk-vfx-canvas"></canvas>
-            <svg id="walk-playhead" class="walk-playhead-foot" viewBox="0 0 24 24" aria-hidden="true">
-              <use id="playhead-foot-use" href="../public/assets/svg/tags.svg#footprint-l"></use>
-            </svg>
-          </div>
-          <div id="walk-roll-footer" class="walk-roll-footer" aria-hidden="true"></div>
-        </section>
-
-        <!-- Mini Beat Toolbar (Mid-play) -->
-        <div id="walk-toolbar" class="walk-toolbar">
-          <span id="walk-cursor-label" class="walk-cursor-label">BAR 3 · BEAT 2 · Dm7</span>
-          <div class="walk-toolbar-btns">
-            <button type="button" id="btn-prev-beat" class="walk-mini-btn" aria-label="Previous beat">
-              <svg width="11" height="11"><use href="../public/assets/svg/icons.svg#icon-prev"></use></svg>
-            </button>
-            <button type="button" id="btn-next-beat" class="walk-mini-btn" aria-label="Next beat">
-              <svg width="11" height="11"><use href="../public/assets/svg/icons.svg#icon-next"></use></svg>
-            </button>
-            <button type="button" id="btn-hear-bar" class="walk-mini-btn">
-              <svg width="10" height="10"><use href="../public/assets/svg/icons.svg#icon-play-bar"></use></svg>
-              <span>Bar</span>
-            </button>
-            <button type="button" id="btn-clear-beat" class="walk-mini-btn">
-              <svg width="11" height="11"><use href="../public/assets/svg/icons.svg#icon-clear"></use></svg>
-              <span>Clear</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Rosewood Keyboard Strip (Mid-play) -->
-        <section id="walk-keyboard" class="walk-keyboard" aria-label="Bass keyboard"></section>
-
-        <!-- Bottom Action Dock (Mid-play) -->
-        <footer id="walk-dock" class="walk-dock">
-          <div class="walk-takes-box">
-            <div id="walk-takes-meter" class="walk-takes-pips" aria-label="Takes remaining">
-              <span class="walk-pip" data-pip-state="intact"></span>
-              <span class="walk-pip" data-pip-state="intact"></span>
-              <span class="walk-pip" data-pip-state="intact"></span>
-            </div>
-            <span id="walk-takes-caption" class="walk-takes-caption">3 takes</span>
-          </div>
-
-          <button type="button" id="btn-hint" class="walk-hint-btn" aria-label="Reveal next step hint">
-            <svg width="15" height="15"><use href="../public/assets/svg/icons.svg#icon-hint"></use></svg>
-            <span id="hint-count">3</span>
-          </button>
-
-          <button type="button" id="btn-walk-it" class="walk-cta-btn">
-            <span>WALK IT</span>
-            <span id="walk-cta-count" class="walk-cta-count">10/16</span>
-          </button>
-        </footer>
-
-        <!-- Solved Payoff Panel -->
-        <section id="walk-result-panel" class="walk-panel" aria-label="Solved summary">
-          <div class="walk-panel-top">
-            <svg id="walk-result-stamp" class="walk-stamp-svg" viewBox="0 0 180 48">
-              <use id="result-stamp-use" href="../public/assets/svg/stamps.svg#stamp-pure"></use>
-            </svg>
-            <span class="text-xs font-mono" style="font-family: var(--walk-font-mono); font-size: 11px; font-weight: 700; color: var(--walk-ink-muted);">1st take · 0 hints</span>
-          </div>
-          <p class="walk-panel-sub" style="margin:0;">
-            Implied beat-4 subs: <strong>B<span class="walk-acc">♭</span>7</strong> into A7, <strong>E<span class="walk-acc">♭</span>7</strong> into Dm7, <strong>C°7</strong> into D<span class="walk-acc">♭</span>7, resolving down into <strong>C</strong>.
-          </p>
-          <div class="walk-panel-actions">
-            <button type="button" id="btn-hear-again" class="walk-btn-secondary">
-              <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-replay"></use></svg>
-              <span>Hear it again</span>
-            </button>
-            <button type="button" id="btn-open-share" class="walk-btn-primary">
-              <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-share"></use></svg>
-              <span>Share</span>
-            </button>
-          </div>
-          <a id="link-learn-move" class="walk-btn-learn" href="https://itailiors.github.io/reharm-lab/?move=tritone-sub&from=walk" target="_blank" rel="noopener">
-            <span>Learn move: Tritone Sub</span>
-            <svg width="12" height="12"><use href="../public/assets/svg/icons.svg#icon-external"></use></svg>
-          </a>
-        </section>
-
-        <!-- Walked Off (Failed) Panel -->
-        <section id="walk-walkedoff-panel" class="walk-panel" aria-label="Walked off comparison">
-          <div class="walk-panel-top">
-            <svg class="walk-stamp-svg" viewBox="0 0 180 48">
-              <use href="../public/assets/svg/stamps.svg#stamp-walked-off"></use>
-            </svg>
-            <span style="font-family: var(--walk-font-mono); font-size: 11px; font-weight: 700; color: var(--walk-fail-ink);">3/3 takes used</span>
-          </div>
-
-          <div class="walk-ab-group" role="tablist" aria-label="Compare line">
-            <button type="button" id="btn-ab-yours" class="walk-ab-btn is-selected">Your last take</button>
-            <button type="button" id="btn-ab-right" class="walk-ab-btn">The right walk</button>
-          </div>
-
-          <div class="walk-broken-summary">
-            <span class="walk-broken-chip">✗ Bar 3.4: NOT AN APPROACH</span>
-            <span class="walk-broken-chip">✗ Bar 4.2: LEAP 7 st</span>
-          </div>
-
-          <div class="walk-panel-actions">
-            <button type="button" id="btn-hear-ab" class="walk-btn-secondary">
-              <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-replay"></use></svg>
-              <span>Hear A/B</span>
-            </button>
-            <button type="button" id="btn-walkedoff-share" class="walk-btn-primary">
-              <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-share"></use></svg>
-              <span>Share</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Done / Locked for Today Panel -->
-        <section id="walk-done-panel" class="walk-panel" aria-label="Completed daily summary">
-          <div class="walk-panel-top">
-            <svg class="walk-stamp-svg" viewBox="0 0 180 48">
-              <use id="done-stamp-use" href="../public/assets/svg/stamps.svg#stamp-pure"></use>
-            </svg>
-            <span style="font-family: var(--walk-font-mono); font-size: 11px; font-weight: 700; color: var(--walk-ink-muted);">Streak 4 · Fri #4</span>
-          </div>
-
-          <div class="walk-panel-actions">
-            <button type="button" id="btn-done-hear" class="walk-btn-secondary">
-              <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-replay"></use></svg>
-              <span>Hear it again</span>
-            </button>
-            <button type="button" id="btn-done-share" class="walk-btn-primary">
-              <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-share"></use></svg>
-              <span>Share</span>
-            </button>
-          </div>
-
-          <a id="link-done-learn" class="walk-btn-learn" href="https://itailiors.github.io/reharm-lab/?move=tritone-sub&from=walk" target="_blank" rel="noopener">
-            <span>Learn move: Tritone Sub</span>
-            <svg width="12" height="12"><use href="../public/assets/svg/icons.svg#icon-external"></use></svg>
-          </a>
-
-          <div class="walk-done-meta-row">
-            <div class="walk-countdown-box">
-              <span class="walk-countdown-lbl">Next walk in</span>
-              <span id="walk-countdown" class="walk-countdown-val">04:18:52</span>
-            </div>
-            <a id="walk-up-next" class="walk-upnext-card" href="#daily-sheet">
-              <div>
-                <div class="walk-upnext-kicker">Up next on today's sheet</div>
-                <div class="walk-upnext-title">STEPWISE · Voice Lead →</div>
+              <div class="walk-chord-col" data-bar="0">
+                <span class="walk-implied-chip" data-implied-bar="0">B<span class="walk-acc">♭</span>7</span>
+                <div class="walk-chord-symbol"><span class="walk-chord-root">C</span><span class="walk-chord-qual">maj7</span></div>
               </div>
-            </a>
+
+              <div class="walk-chord-col" data-bar="1">
+                <span class="walk-implied-chip" data-implied-bar="1">E<span class="walk-acc">♭</span>7</span>
+                <div class="walk-chord-symbol"><span class="walk-chord-root">A</span><span class="walk-chord-qual">7</span></div>
+              </div>
+
+              <div class="walk-chord-col is-active" data-bar="2">
+                <span class="walk-implied-chip" data-implied-bar="2">C°7</span>
+                <div class="walk-chord-symbol"><span class="walk-chord-root">D</span><span class="walk-chord-qual">m7</span></div>
+              </div>
+
+              <div class="walk-chord-col" data-bar="3">
+                <span class="walk-implied-chip is-sub-bar" data-implied-bar="3">(D<span class="walk-acc">♭</span>)</span>
+                <div class="walk-chord-symbol"><span class="walk-chord-root">D<span class="walk-acc">♭</span></span><span class="walk-chord-qual">7</span></div>
+              </div>
+            </div>
+
+            <!-- Row 2: Dedicated Barline Tag Lane -->
+            <div id="walk-tag-lane" class="walk-tag-lane" aria-label="Approach tags">
+              <div class="walk-bar-tag" data-barline="1" data-dir="sub" data-tag-state="satisfied">
+                <span class="tag-status-glyph">✓</span>
+                <span class="tag-arrow">↘</span>
+                <span class="tag-word">SUB</span>
+              </div>
+            </div>
+
+            <!-- Velvety Recessed Asphalt Roll Slab -->
+            <section id="walk-roll-wrap" class="walk-roll-wrap" aria-label="16-beat walking bass piano roll">
+              <div class="walk-roll-plot">
+                <div id="walk-roll-grid" class="walk-roll-grid" role="grid" aria-label="Walking bass grid"></div>
+                <svg id="walk-roll-svg" class="walk-roll-svg" viewBox="0 0 1600 1600" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div id="walk-roll-notes" class="walk-roll-notes"></div>
+                <canvas id="walk-vfx-canvas" class="walk-vfx-canvas"></canvas>
+              </div>
+              <div id="walk-roll-footer" class="walk-roll-footer">
+                <svg id="walk-playhead" class="walk-playhead-foot" viewBox="0 0 24 24" aria-hidden="true">
+                  <use id="playhead-foot-use" href="../public/assets/svg/tags.svg#footprint-l"></use>
+                </svg>
+              </div>
+            </section>
+
+            <!-- Mobile Inline Hint Callout -->
+            <div class="walk-mobile-hint-wrap">
+              <div id="mobile-hint-callout" class="walk-hint-callout" hidden></div>
+            </div>
+
+            <!-- Mobile-Only Mini Beat Toolbar -->
+            <div id="walk-toolbar" class="walk-mobile-toolbar">
+              <span id="walk-cursor-label" class="rail-tones-val" style="font-family: var(--walk-font-mono); font-size: 10.5px; font-weight: 700;">BAR 3 · BEAT 2 · Dm7</span>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <button type="button" class="walk-mini-btn" data-action="prev-beat" aria-label="Previous beat">
+                  <svg width="11" height="11"><use href="../public/assets/svg/icons.svg#icon-prev"></use></svg>
+                </button>
+                <button type="button" class="walk-mini-btn" data-action="next-beat" aria-label="Next beat">
+                  <svg width="11" height="11"><use href="../public/assets/svg/icons.svg#icon-next"></use></svg>
+                </button>
+                <button type="button" class="walk-mini-btn" data-action="hear-bar">
+                  <svg width="10" height="10"><use href="../public/assets/svg/icons.svg#icon-play-bar"></use></svg>
+                  <span>Bar</span>
+                </button>
+                <button type="button" class="walk-mini-btn" data-action="clear-beat">
+                  <svg width="11" height="11"><use href="../public/assets/svg/icons.svg#icon-clear"></use></svg>
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Rosewood Keyboard Strip -->
+            <section id="walk-keyboard" class="walk-keyboard" aria-label="Bass keyboard"></section>
+
+            <!-- Desktop Keyboard Shortcuts Footer -->
+            <div class="walk-desktop-kbd-bar" aria-hidden="true">
+              <span><kbd>←</kbd><kbd>→</kbd> Beat</span>
+              <span><kbd>↑</kbd><kbd>↓</kbd> Pitch</span>
+              <span><kbd>Enter</kbd> Place</span>
+              <span><kbd>Z</kbd>–<kbd>.</kbd> / <kbd>A</kbd>–<kbd>;</kbd> Keys</span>
+              <span><kbd>Space</kbd> Hear bar</span>
+            </div>
+
+            <!-- Mobile-Only Bottom Action Dock -->
+            <footer id="walk-dock" class="walk-mobile-dock">
+              <div class="walk-takes-box">
+                <div class="walk-takes-pips" aria-label="Takes remaining">
+                  <span class="walk-pip" data-pip-state="intact"></span>
+                  <span class="walk-pip" data-pip-state="intact"></span>
+                  <span class="walk-pip" data-pip-state="intact"></span>
+                </div>
+                <span class="walk-takes-caption" data-takes-caption>3 takes</span>
+              </div>
+
+              <button type="button" class="walk-hint-btn" data-action="hint" aria-label="Reveal next step hint">
+                <svg width="15" height="15"><use href="../public/assets/svg/icons.svg#icon-hint"></use></svg>
+                <span data-hint-count>3</span>
+              </button>
+
+              <button type="button" class="walk-cta-btn" data-action="walk-it" data-ready="false">
+                <span>WALK IT</span>
+                <span class="walk-cta-count" data-cta-count>10/16</span>
+              </button>
+            </footer>
+
+            <!-- Mobile-Only Outcome Cards (Solved | Walked Off | Done) -->
+            <section id="walk-mobile-solved" class="walk-mobile-panel" aria-label="Solved summary">
+              <div class="walk-outcome-head">
+                <span class="walk-stamp-pill" data-stamp-pill data-tier="pure">★ PURE WALK</span>
+                <span class="walk-outcome-meta" data-score-summary>1st take · 0 hints</span>
+              </div>
+              <p class="walk-outcome-copy">
+                Implied subs: <strong>B<span class="walk-acc">♭</span>7</strong> → A7, <strong>E<span class="walk-acc">♭</span>7</strong> → Dm7, <strong>C°7</strong> → D<span class="walk-acc">♭</span>7 → C.
+              </p>
+              <div class="walk-panel-actions">
+                <button type="button" class="walk-btn-secondary" data-action="hear-again">
+                  <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-replay"></use></svg>
+                  <span>Hear it again</span>
+                </button>
+                <button type="button" class="walk-btn-primary" data-action="open-share">
+                  <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-share"></use></svg>
+                  <span>Share</span>
+                </button>
+              </div>
+              <a class="walk-lab-card" href="https://itailiors.github.io/reharm-lab/?move=tritone-sub&from=walk" target="_blank" rel="noopener">
+                <div class="walk-lab-left">
+                  <span class="walk-lab-badge">RL</span>
+                  <div>
+                    <div class="walk-lab-title">Learn Tritone Sub in Reharm Lab</div>
+                    <div class="walk-lab-sub">Drill <span class="walk-acc">♭</span>II7 approach lines</div>
+                  </div>
+                </div>
+                <span class="walk-lab-cta">Open Lab ↗</span>
+              </a>
+            </section>
+
+            <section id="walk-mobile-walkedoff" class="walk-mobile-panel" aria-label="Walked off comparison">
+              <div class="walk-outcome-head">
+                <span class="walk-stamp-pill" data-tier="walked-off">✗ WALKED OFF</span>
+                <span class="walk-outcome-meta is-fail">3/3 takes used</span>
+              </div>
+              <div class="walk-ab-group" role="tablist" aria-label="Compare line">
+                <button type="button" role="tab" aria-selected="true" class="walk-ab-btn is-selected" data-ab-btn="yours">Your last take</button>
+                <button type="button" role="tab" aria-selected="false" class="walk-ab-btn" data-ab-btn="right">The right walk</button>
+              </div>
+              <div class="walk-broken-summary">
+                <button type="button" class="walk-broken-chip" data-focus-beat="11">✗ 3.4: NOT APPROACH</button>
+                <button type="button" class="walk-broken-chip" data-focus-beat="12">✗ 4.1: LEAP 6 st</button>
+                <button type="button" class="walk-broken-chip" data-focus-beat="13">✗ 4.2: LEAP 7 st</button>
+              </div>
+              <div class="walk-panel-actions">
+                <button type="button" class="walk-btn-secondary" data-action="hear-ab">
+                  <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-replay"></use></svg>
+                  <span>Hear A/B</span>
+                </button>
+                <button type="button" class="walk-btn-primary" data-action="open-share">
+                  <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-share"></use></svg>
+                  <span>Share</span>
+                </button>
+              </div>
+            </section>
+
+            <section id="walk-mobile-done" class="walk-mobile-panel" aria-label="Completed daily summary">
+              <div class="walk-outcome-head">
+                <span class="walk-stamp-pill" data-stamp-pill data-tier="pure">★ PURE WALK</span>
+                <span class="walk-outcome-meta">Streak 4 · Fri #4</span>
+              </div>
+              <div class="walk-panel-actions">
+                <button type="button" class="walk-btn-secondary" data-action="hear-again">
+                  <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-replay"></use></svg>
+                  <span>Hear it again</span>
+                </button>
+                <button type="button" class="walk-btn-primary" data-action="open-share">
+                  <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-share"></use></svg>
+                  <span>Share</span>
+                </button>
+              </div>
+              <div class="walk-countdown-row">
+                <span class="walk-countdown-lbl">Next walk in</span>
+                <span class="walk-countdown-val" data-countdown>04:18:52</span>
+              </div>
+              <a class="daily-next-card" href="#daily-sheet">
+                <div>
+                  <div class="daily-next-eyebrow">Up next on today's sheet</div>
+                  <div class="daily-next-title">STEPWISE #42</div>
+                  <div class="daily-next-meta">~2 min · Silent OK · Voice-leading</div>
+                </div>
+                <span class="daily-next-cta">Play Next →</span>
+              </a>
+            </section>
           </div>
-        </section>
+
+          <!-- ================================================================
+               RIGHT COLUMN: Desktop Studio Inspector Rail (320px)
+               ================================================================ -->
+          <aside class="walk-inspector-rail" aria-label="Studio Inspector">
+            <!-- PLAY MODE RAIL -->
+            <div class="rail-play-group">
+              <section class="rail-card">
+                <div class="rail-eyebrow">Selected Beat</div>
+                <div class="rail-beat-head">
+                  <h2 id="rail-beat-title" class="rail-beat-title">Bar 3 · Beat 2</h2>
+                  <span id="rail-chord-pill" class="rail-chord-pill">Dm7</span>
+                </div>
+                <div class="rail-tones-line">
+                  <span>Chord tones</span>
+                  <strong id="rail-chord-tones" class="rail-tones-val">D · F · A · C</strong>
+                </div>
+                <div id="rail-beat-rule" class="rail-rule-copy">
+                  Beats 2–3: chord tone, 1–5 st from neighbors.
+                </div>
+                <div class="rail-transport-row">
+                  <button type="button" class="walk-rail-btn" data-action="prev-beat" aria-label="Previous beat">
+                    <svg width="12" height="12"><use href="../public/assets/svg/icons.svg#icon-prev"></use></svg>
+                  </button>
+                  <button type="button" class="walk-rail-btn" data-action="next-beat" aria-label="Next beat">
+                    <svg width="12" height="12"><use href="../public/assets/svg/icons.svg#icon-next"></use></svg>
+                  </button>
+                  <button type="button" class="walk-rail-btn" data-action="hear-bar">
+                    <svg width="11" height="11"><use href="../public/assets/svg/icons.svg#icon-play-bar"></use></svg>
+                    <span>Hear bar</span>
+                  </button>
+                  <button type="button" class="walk-rail-btn" data-action="clear-beat">Clear</button>
+                </div>
+              </section>
+
+              <section class="rail-card">
+                <div class="rail-takes-row">
+                  <div class="walk-takes-box">
+                    <div class="walk-takes-pips" aria-label="Takes remaining">
+                      <span class="walk-pip" data-pip-state="intact"></span>
+                      <span class="walk-pip" data-pip-state="intact"></span>
+                      <span class="walk-pip" data-pip-state="intact"></span>
+                    </div>
+                    <span class="walk-takes-caption" data-takes-caption>3 takes</span>
+                  </div>
+
+                  <button type="button" class="walk-hint-btn" data-action="hint">
+                    <svg width="15" height="15"><use href="../public/assets/svg/icons.svg#icon-hint"></use></svg>
+                    <span>Hint</span>
+                    <span data-hint-count>3</span>
+                  </button>
+                </div>
+
+                <div id="rail-hint-callout" class="walk-hint-callout" hidden></div>
+
+                <button type="button" class="walk-cta-btn" data-action="walk-it" data-ready="false">
+                  <span>WALK IT</span>
+                  <span class="walk-cta-count" data-cta-count>10/16</span>
+                </button>
+              </section>
+
+              <section class="rail-card">
+                <div class="rail-eyebrow">Assists &amp; Clues</div>
+                <div class="rail-toggle-row">
+                  <span>Chord-tone dots <span class="rail-toggle-sub">(off = ★)</span></span>
+                  <button type="button" id="rail-toggle-dots" role="switch" aria-checked="true" class="walk-mini-btn">ON</button>
+                </div>
+                <div class="rail-toggle-row">
+                  <span>High-contrast <span class="walk-hc-swatches" aria-hidden="true"><i class="is-blue"></i><i class="is-orange"></i></span></span>
+                  <button type="button" id="rail-toggle-contrast" role="switch" aria-checked="false" class="walk-mini-btn">OFF</button>
+                </div>
+                <div class="rail-legend-grid">
+                  <div><strong>◆ Pin</strong> · Fixed clue</div>
+                  <div><strong>1–5 st</strong> · Step limit</div>
+                  <div><strong class="tag-arrow">↘</strong> <strong>SUB</strong> · Half step ↓</div>
+                  <div><strong class="tag-arrow">↗</strong> <strong>LEAD</strong> · Half step ↑</div>
+                </div>
+              </section>
+            </div>
+
+            <!-- OUTCOME / DONE RAIL -->
+            <div class="rail-outcome-group">
+              <section class="rail-card">
+                <div class="walk-outcome-head">
+                  <span id="walk-result-stamp" class="walk-stamp-pill" data-stamp-pill data-tier="pure">★ PURE WALK</span>
+                  <span class="walk-outcome-meta rail-solved-only" data-score-summary>1st take · 0 hints</span>
+                  <span class="walk-outcome-meta is-fail rail-walkedoff-only">3/3 takes used</span>
+                </div>
+
+                <p class="walk-outcome-copy rail-solved-only">
+                  Beat-4 approach notes imply <strong>B<span class="walk-acc">♭</span>7 → E<span class="walk-acc">♭</span>7 → C°7</strong>, a tritone-sub chain into <strong>C</strong>.
+                </p>
+
+                <div class="rail-walkedoff-only rail-walkedoff-stack">
+                  <div class="walk-ab-group" role="tablist" aria-label="Compare line">
+                    <button type="button" role="tab" aria-selected="true" class="walk-ab-btn is-selected" data-ab-btn="yours">Your last take</button>
+                    <button type="button" role="tab" aria-selected="false" class="walk-ab-btn" data-ab-btn="right">The right walk</button>
+                  </div>
+                  <div class="walk-broken-summary">
+                    <button type="button" class="walk-broken-chip" data-focus-beat="11">✗ 3.4: NOT APPROACH</button>
+                    <button type="button" class="walk-broken-chip" data-focus-beat="12">✗ 4.1: LEAP 6 st</button>
+                    <button type="button" class="walk-broken-chip" data-focus-beat="13">✗ 4.2: LEAP 7 st</button>
+                  </div>
+                </div>
+
+                <div class="walk-panel-actions">
+                  <button type="button" class="walk-btn-secondary rail-solved-only" data-action="hear-again">
+                    <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-replay"></use></svg>
+                    <span>Hear it again</span>
+                  </button>
+                  <button type="button" class="walk-btn-secondary rail-walkedoff-only" data-action="hear-ab">
+                    <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-replay"></use></svg>
+                    <span>Hear A/B</span>
+                  </button>
+                  <button type="button" class="walk-btn-primary" data-action="open-share">
+                    <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-share"></use></svg>
+                    <span>Share</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Authentic Reharm Lab Parchment Card -->
+              <a class="walk-lab-card" href="https://itailiors.github.io/reharm-lab/?move=tritone-sub&from=walk" target="_blank" rel="noopener">
+                <div class="walk-lab-left">
+                  <span class="walk-lab-badge">RL</span>
+                  <div>
+                    <div class="walk-lab-title">Learn Tritone Sub in Reharm Lab</div>
+                    <div class="walk-lab-sub">Drill <span class="walk-acc">♭</span>II7 approaches across 12 keys</div>
+                  </div>
+                </div>
+                <span class="walk-lab-cta">Open Lab ↗</span>
+              </a>
+
+              <div class="walk-countdown-row rail-done-only">
+                <span class="walk-countdown-lbl">Next walk in</span>
+                <span class="walk-countdown-val" data-countdown>04:18:52</span>
+              </div>
+
+              <!-- Authentic Up-Next Card -->
+              <a class="daily-next-card rail-done-only" href="#daily-sheet">
+                <div>
+                  <div class="daily-next-eyebrow">Up next on today's sheet</div>
+                  <div class="daily-next-title">STEPWISE #42</div>
+                  <div class="daily-next-meta">~2 min · Silent OK · Voice-leading</div>
+                </div>
+                <span class="daily-next-cta">Play Next →</span>
+              </a>
+            </div>
+          </aside>
+        </div>
 
         <div class="walk-safe-bottom"></div>
 
         <!-- ================================================================
-             OVERLAYS: FIRST-RUN TUTORIAL, SHARE CARD MODAL, HELP MODAL, TOAST
+             OVERLAYS: FIRST-RUN TUTORIAL, SHARE MODAL, HELP MODAL, TOAST
              ================================================================ -->
         <div id="walk-toast" class="walk-toast" role="status" aria-live="polite"></div>
 
-        <!-- First-Run Ghost Tutorial -->
         <div id="walk-tutorial-overlay" class="walk-modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick tutorial">
           <div class="walk-modal-card">
             <div class="walk-modal-head">
               <h2 class="walk-modal-title">Quick Walk (15s)</h2>
               <button type="button" id="btn-skip-tut" class="walk-mini-btn">Skip ×</button>
             </div>
-            <p id="tut-prompt" style="margin:0; font-size:12.5px; line-height:1.4; color:var(--walk-ink-muted);">
-              <strong style="color:var(--walk-ink);">Step 1/4 — Beat 1 = root:</strong> Tap <strong>C2</strong> to plant the Cmaj7 root.
+            <p id="tut-prompt" class="walk-tut-prompt">
+              <strong>Step 1/4 — Beat 1 = root:</strong> Tap <strong>C2</strong> to plant the Cmaj7 root.
             </p>
             <div class="walk-tut-roll">
-              <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--walk-font-chord); font-weight:700; font-size:14px;">
+              <div class="walk-tut-head">
                 <span>Cmaj7</span>
-                <span style="font-size:10px; padding:2px 6px; border-radius:5px; background:var(--walk-concrete-card); color:var(--walk-ink); border:1.5px solid var(--walk-magenta);">↘ SUB into Dm7</span>
+                <span class="walk-tut-sub-pill">↘ SUB into Dm7</span>
               </div>
               <div id="tut-slots" class="walk-tut-beats">
-                <div class="walk-tut-slot is-target">C2?</div>
-                <div class="walk-tut-slot">2</div>
-                <div class="walk-tut-slot">3</div>
-                <div class="walk-tut-slot">4</div>
+                <div class="walk-tut-slot is-target" data-tut-slot="0">C2?</div>
+                <div class="walk-tut-slot" data-tut-slot="1">2</div>
+                <div class="walk-tut-slot" data-tut-slot="2">3</div>
+                <div class="walk-tut-slot" data-tut-slot="3">4</div>
+                <div class="walk-tut-slot is-next-target">D2</div>
               </div>
             </div>
-            <div class="walk-tut-keys">
-              <button type="button" class="walk-tut-key is-suggested" data-tut-note="C2"><span>●</span><span>C2</span></button>
-              <button type="button" class="walk-tut-key" data-tut-note="E2"><span>●</span><span>E2</span></button>
-              <button type="button" class="walk-tut-key" data-tut-note="G2"><span>●</span><span>G2</span></button>
-              <button type="button" class="walk-tut-key" data-tut-note="E♭2"><span></span><span>E<span class="walk-acc">♭</span>2</span></button>
+            <div id="tut-keys" class="walk-tut-keys">
+              <button type="button" class="walk-tut-key is-suggested" data-tut-note="C2"><span class="walk-tut-key-dot">●</span><span>C2</span></button>
+              <button type="button" class="walk-tut-key" data-tut-note="E2"><span class="walk-tut-key-dot">●</span><span>E2</span></button>
+              <button type="button" class="walk-tut-key" data-tut-note="G2"><span class="walk-tut-key-dot">●</span><span>G2</span></button>
+              <button type="button" class="walk-tut-key" data-tut-note="E♭2"><span class="walk-tut-key-dot" aria-hidden="true"></span><span>E<span class="walk-acc">♭</span>2</span></button>
             </div>
+            <button type="button" id="btn-start-walk" class="walk-btn-primary" hidden>
+              <span>Start today's walk →</span>
+            </button>
           </div>
         </div>
 
-        <!-- Share Card Modal -->
         <div id="walk-modal-share" class="walk-modal-backdrop" role="dialog" aria-modal="true" aria-label="Share result">
           <div class="walk-modal-card">
             <div class="walk-modal-head">
               <h2 class="walk-modal-title">Share Result</h2>
               <button type="button" class="walk-icon-btn" data-close-modal aria-label="Close">
-                <svg width="15" height="15"><use href="../public/assets/svg/icons.svg#icon-close"></use></svg>
+                <svg width="16" height="16"><use href="../public/assets/svg/icons.svg#icon-close"></use></svg>
               </button>
             </div>
-            <pre id="walk-share-text" class="walk-share-pre"></pre>
+            <div id="walk-share-visual" class="walk-share-visual"></div>
+            <pre id="walk-share-text" aria-hidden="true" hidden></pre>
             <button type="button" id="btn-copy-share" class="walk-btn-primary">
               <svg width="14" height="14"><use href="../public/assets/svg/icons.svg#icon-share"></use></svg>
-              <span>Copy share card</span>
+              <span id="copy-share-label">Copy share card</span>
             </button>
           </div>
         </div>
 
-        <!-- Help Modal -->
         <div id="walk-modal-help" class="walk-modal-backdrop" role="dialog" aria-modal="true" aria-label="How to play WALK">
           <div class="walk-modal-card">
             <div class="walk-modal-head">
               <h2 class="walk-modal-title">How to Play WALK</h2>
               <button type="button" class="walk-icon-btn" data-close-modal aria-label="Close">
-                <svg width="15" height="15"><use href="../public/assets/svg/icons.svg#icon-close"></use></svg>
+                <svg width="16" height="16"><use href="../public/assets/svg/icons.svg#icon-close"></use></svg>
               </button>
             </div>
-            <div style="font-size:12px; line-height:1.45; color:var(--walk-ink-muted); display:flex; flex-direction:column; gap:6px;">
+            <div class="walk-help-body">
               <div><strong style="color:var(--walk-ink);">The classic recipe (4 bars · 16 beats):</strong></div>
               <div>1. <strong>Beat 1:</strong> Play the chord's root.</div>
               <div>2. <strong>Beats 2–3:</strong> Play chord tones (1-3-5-7).</div>
               <div>3. <strong>Beat 4:</strong> Step a half step into the next bar's root (Bar 4 loops into Bar 1). <strong>↘ SUB</strong> steps from above; <strong>↗ LEAD</strong> from below.</div>
               <div>4. <strong>Steps:</strong> Every move is 1–5 semitones (no repeats, nothing wider than a 4th).</div>
               <div>5. <strong>Window:</strong> Every note stays inside today's lit pitch window on the roll (e.g. B<span class="walk-acc">♭</span>1–D<span class="walk-acc">♭</span>3).</div>
-              <div style="padding-top:4px; border-top:1px solid var(--walk-concrete-curb);">
+              <div class="walk-help-divider">
                 <strong>◆ Rosewood Pins</strong> are fixed. <strong>● Chalk Notes</strong> are yours. You get <strong>3 takes</strong>.
+              </div>
+              <div class="walk-help-divider">
+                <strong>Keyboard:</strong> ←/→ Beat · ↑/↓ Pitch · Enter Place · Del Clear · Space Hear bar.
               </div>
             </div>
 
             <div class="walk-setting-row">
               <span>Chord-tone dots (turn off for ★ Pure)</span>
-              <button type="button" id="modal-toggle-dots" class="walk-mini-btn">ON</button>
+              <button type="button" id="modal-toggle-dots" role="switch" aria-checked="true" class="walk-mini-btn">ON</button>
             </div>
             <div class="walk-setting-row">
-              <span>High-contrast colours (<span aria-hidden="true">🟦/🟧</span>)</span>
-              <button type="button" id="modal-toggle-contrast" class="walk-mini-btn">OFF</button>
+              <span>High-contrast colours <span class="walk-hc-swatches" aria-hidden="true"><i class="is-blue"></i><i class="is-orange"></i></span></span>
+              <button type="button" id="modal-toggle-contrast" role="switch" aria-checked="false" class="walk-mini-btn">OFF</button>
             </div>
-            <div style="font-size:11px; color:var(--walk-ink-muted); text-align:center;">
+            <div class="walk-setting-row">
+              <span>Reduced motion (stepped playhead)</span>
+              <button type="button" id="modal-toggle-reduced" role="switch" aria-checked="false" class="walk-mini-btn">OFF</button>
+            </div>
+            <div class="walk-help-note">
               Fully playable muted. No sound on iOS? Check your silent switch.
             </div>
           </div>

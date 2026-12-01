@@ -16,6 +16,7 @@ export class WalkVFX {
     private svg: SVGSVGElement,
     private playhead: Element,
     private rollWrap: HTMLElement,
+    private footer: HTMLElement,
   ) {
     this.ctx = canvas.getContext('2d');
     this.resize();
@@ -37,9 +38,15 @@ export class WalkVFX {
     this.height = rect.height;
   }
 
+  /** Pitch-axis column width: 38px in the desktop studio, 34px at ≤ 959px (design/preview.css). */
+  private axisWidth(): number {
+    return window.innerWidth < 960 ? 34 : 38;
+  }
+
   private cellCenter(beat: number, row: number): { x: number; y: number } {
-    const plotW = Math.max(1, (this.width || 340) - 34);
-    return { x: 34 + ((beat + 0.5) / 16) * plotW, y: ((row + 0.5) / this.rows) * Math.max(1, this.height || 400) };
+    const axis = this.axisWidth();
+    const plotW = Math.max(1, (this.width || 340) - axis);
+    return { x: axis + ((beat + 0.5) / 16) * plotW, y: ((row + 0.5) / this.rows) * Math.max(1, this.height || 400) };
   }
 
   private spawn(x: number, y: number, color: string, count: number): void {
@@ -109,11 +116,16 @@ export class WalkVFX {
         onDone?.();
         return;
       }
-      const plotW = Math.max(1, (this.width || 340) - 34);
-      (this.playhead as unknown as HTMLElement).style.left = `${34 + ((beat + 0.5) / 16) * plotW}px`;
+      // The playhead docks in #walk-roll-footer, so measure the footer (same columns as the roll).
+      const footerW = this.footer.getBoundingClientRect().width || this.width || 340;
+      const axis = this.axisWidth();
+      const plotW = Math.max(1, footerW - axis);
+      (this.playhead as unknown as HTMLElement).style.left = `${axis + ((beat + 0.5) / 16) * plotW}px`;
       this.playhead.classList.add('is-visible');
       foot?.setAttribute('href', `${ASSETS}/svg/tags.svg#${beat % 2 === 0 ? 'footprint-l' : 'footprint-r'}`);
       this.restart(this.playhead, 'is-stepping');
+      document.querySelectorAll('.walk-implied-chip.is-reharm-pulse').forEach((c) => c.classList.remove('is-reharm-pulse'));
+      if (beat % 4 === 3) document.querySelector(`.walk-implied-chip[data-implied-bar="${beat >> 2}"]`)?.classList.add('is-reharm-pulse');
       onStep(beat);
       beat++;
       this.walkTimer = window.setTimeout(step, stepMs);
@@ -126,6 +138,11 @@ export class WalkVFX {
     this.walkTimer = 0;
     this.playhead.classList.remove('is-visible', 'is-stepping');
     document.querySelectorAll('.walk-roll-cell.is-playhead-col').forEach((c) => c.classList.remove('is-playhead-col'));
+    document.querySelectorAll('.walk-implied-chip.is-reharm-pulse').forEach((c) => c.classList.remove('is-reharm-pulse'));
+  }
+
+  get walking(): boolean {
+    return this.walkTimer !== 0;
   }
 
   leanApproach(chips: { beat: number; dir: 'sub' | 'lead' }[]): void {
@@ -163,6 +180,6 @@ export class WalkVFX {
   }
 
   popStamp(): void {
-    this.restart(document.getElementById('walk-result-stamp'), 'is-popping');
+    document.querySelectorAll('.walk-stamp-pill').forEach((s) => this.restart(s, 'is-popping'));
   }
 }

@@ -88,6 +88,70 @@ export function shareText(args: {
   ].join('\n');
 }
 
+/** Short roll-flag text for a rule break (the full label goes in the summary chips). */
+export function flagText(code: string, label: string): string {
+  const short: Record<string, string> = {
+    NOT_AN_APPROACH: 'APPROACH',
+    WRONG_SIDE: 'SIDE',
+    NOT_ROOT: 'ROOT',
+    NOT_CHORD_TONE: 'TONE',
+    REPEAT: 'REPEAT',
+    OUT_OF_RANGE: 'RANGE',
+    PIN_MOVED: 'PIN',
+  };
+  return `✗ ${code === 'LEAP' ? label.replace('LEAP ', '') : (short[code] ?? label)}`;
+}
+
+/**
+ * Placement class for a rule flag so it stays inside the roll and off its neighbours' flags:
+ * above the note by default, below near the top edge, flipped when the previous beat's flag sits
+ * on the same side, and clamped inward at the left/right edges.
+ */
+export function flagPlacements(flags: readonly { beat: number; row: number }[], rows: number): string[] {
+  let prev: { beat: number; below: boolean } | null = null;
+  return flags.map(({ beat, row }) => {
+    let below = row < 2;
+    if (prev && beat - prev.beat <= 1 && prev.below === below) below = row < rows - 2 ? !below : below;
+    if (row >= rows - 2) below = false;
+    // Left edge: the design's clamp sits below-right of the note.
+    if (beat <= 1 && row < rows - 2) below = true;
+    prev = { beat, below };
+    if (beat <= 1) return below ? 'is-clamp-left' : '';
+    if (beat >= 14) return below ? 'is-below' : 'is-above-right';
+    if (beat >= 12 && !below) return 'is-clamp-right';
+    return below ? 'is-below' : '';
+  });
+}
+
+/** Physical keys (KeyboardEvent.code) for white keys, left to right, and their keycap labels. */
+export const WHITE_CODES = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash'];
+/** Home row: a black key on white-key boundary i uses HOME_CODES[i] (A sits left of Z). */
+export const HOME_CODES = ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon', 'Quote'];
+export const codeCap = (code: string): string =>
+  ({ Comma: ',', Period: '.', Slash: '/', Semicolon: ';', Quote: "'" })[code] ?? code.replace('Key', '');
+
+/** code → midi for the window's keyboard (keyLayout order). */
+export function qwertyMap(lo: number, hi: number): Map<string, number> {
+  const { whites, blacks } = keyLayout(lo, hi);
+  const map = new Map<string, number>();
+  whites.forEach((k, i) => WHITE_CODES[i] && map.set(WHITE_CODES[i], k.midi));
+  for (const k of blacks) {
+    const boundary = Math.round((k.posPct / 100) * whites.length);
+    if (HOME_CODES[boundary]) map.set(HOME_CODES[boundary], k.midi);
+  }
+  return map;
+}
+
+/** Reharm Daily games done today, from the hub records (`daily:v1:<game>`). */
+export function dailyDone(records: readonly unknown[], dateKey: string): Set<string> {
+  const done = new Set<string>();
+  for (const r of records) {
+    const rec = r as { gameId?: unknown; dateKey?: unknown; status?: unknown } | null;
+    if (rec && typeof rec.gameId === 'string' && rec.dateKey === dateKey && rec.status === 'done') done.add(rec.gameId);
+  }
+  return done;
+}
+
 export function countdownText(now: Date): string {
   const midnight = new Date(now);
   midnight.setHours(24, 0, 0, 0);
