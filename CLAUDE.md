@@ -1,0 +1,20 @@
+# WALK
+
+Daily walking-bass logic puzzle (Reharm Daily family). Vite + vanilla TypeScript, no runtime deps.
+Spec: `docs/SPEC.md` §4. Paper playtest: `docs/PAPER_DAYS.md` (`npm run paper` regenerates it).
+
+## Layout
+- `design/` + `public/assets/`: finished visual layer by agy (Direction C, Daylight Sidewalk). Don't restyle.
+  `design/HANDOFF_FOR_LOGIC.md` lists every DOM/data-* hook the logic drives. `vite.config.ts` rewrites
+  `../public/assets/` → `/assets/` in design CSS. `design/preview.html` stays a standalone reference.
+- `src/engine/`: pure, deterministic engine (no DOM).
+  - `rng.ts` (hashString + mulberry32, copied from STEPWISE), `date.ts` (local date key, puzzle number, `LAUNCH_EPOCH`)
+  - `theory.ts` spelling + chords (MIDI 36 = C2), `templates.ts` weekday progressions and moves
+  - `solver.ts` constraint model, cyclic DP count, enumeration, arc consistency, propagation order (hints)
+  - `generator.ts` date → puzzle (target line + greedy clues + gates), `checker.ts` rule breaks per cell,
+    `labels.ts` note names and the reharm reveal
+- Golden snapshot pins the first 60 days. If a generator change breaks it, bump `GEN_VERSION` and
+  version-gate the change; never just update the snapshot after launch.
+
+## Definition of done
+`npm run check` (typecheck + vitest + vite build) must pass. UI changes: look at 390x844.

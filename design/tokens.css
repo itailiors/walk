@@ -1,0 +1,231 @@
+/* ============================================================================
+   WALK — DAYLIGHT SIDEWALK DESIGN TOKENS
+   Framework-agnostic CSS Custom Properties for HTML/SVG HUD, Canvas VFX & Bridge
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Music&family=Noto+Sans+Symbols+2&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap');
+
+/* Local symbol fallback strictly scoped to musical accidentals (♭ U+266D, ♮ U+266E, ♯ U+266F) */
+@font-face {
+  font-family: 'WalkAccidental';
+  src: local('Segoe UI Symbol'), local('Apple Symbols'), local('DejaVu Sans'), local('FreeSerif');
+  unicode-range: U+266D-266F;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* --------------------------------------------------------------------------
+     1. Reharm Daily Hub Bridge Variables (Required 8 + Typography)
+     -------------------------------------------------------------------------- */
+  --bridge-bg: #d8d5cd;
+  --bridge-surface: #e6e3dc;
+  --bridge-elevated: #f4f2ec;
+  --bridge-border: #b3ada3;
+  --bridge-text: #1d1b1a;
+  --bridge-muted: #5e5851;
+  --bridge-accent: #e01b6d;
+  --bridge-accent-ink: #ffffff;
+  --bridge-font-ui: 'Plus Jakarta Sans', 'Noto Sans Symbols 2', 'WalkAccidental', system-ui, -apple-system, sans-serif;
+  --bridge-font-mono: 'IBM Plex Mono', 'Noto Sans Symbols 2', 'WalkAccidental', ui-monospace, SFMono-Regular, monospace;
+
+  /* --------------------------------------------------------------------------
+     2. Core Palette — Daylight Sidewalk ("The floor everyone stands on")
+     -------------------------------------------------------------------------- */
+  /* Poured Concrete Chrome */
+  --walk-concrete-floor: #d8d5cd;
+  --walk-concrete-surface: #e6e3dc;
+  --walk-concrete-card: #f4f2ec;
+  --walk-concrete-curb: #b3ada3;
+  --walk-concrete-shadow: #9b9489;
+
+  /* Recessed Asphalt Roll Slab */
+  --walk-asphalt-well: #21201e;
+  --walk-asphalt-deep: #181715;
+  --walk-asphalt-row-nat: rgba(255, 255, 255, 0.035);
+  --walk-asphalt-row-c: rgba(122, 53, 44, 0.24);
+  --walk-asphalt-line: rgba(255, 255, 255, 0.065);
+  --walk-asphalt-beat: rgba(255, 255, 255, 0.09);
+
+  /* Satin Rosewood Hardware (Upright Bass) */
+  --walk-rosewood: #7a352c;
+  --walk-rosewood-deep: #52241e;
+  --walk-rosewood-dark: #381713;
+  --walk-rosewood-barline: #a8574b;
+  --walk-rosewood-bevel: #e5b4a8;
+
+  /* Street-Paint Magenta (Primary Accent) */
+  --walk-magenta: #e01b6d;
+  --walk-magenta-hover: #f0287b;
+  --walk-magenta-press: #9e0f4b;
+  --walk-magenta-glow: #ff4d97;
+  --walk-magenta-soft: rgba(224, 27, 109, 0.16);
+  --walk-magenta-well: rgba(255, 77, 151, 0.22);
+
+  /* Ink & Chalk Hierarchy */
+  --walk-ink: #1d1b1a;
+  --walk-ink-muted: #5e5851;
+  --walk-ink-subtle: #787168;
+  --walk-chalk: #faf8f4;
+  --walk-chalk-soft: #e9e5dc;
+  --walk-chalk-muted: #b4aea4;
+  --walk-chalk-dim: #7f786f;
+
+  /* Piano Keyboard Materials */
+  --walk-key-white-top: #ffffff;
+  --walk-key-white-face: #ece9e2;
+  --walk-key-white-lip: #9e988e;
+  --walk-key-black-top: #332f2c;
+  --walk-key-black-face: #1c1a18;
+  --walk-key-black-edge: #4e4742;
+  --walk-key-black-lip: #0d0c0b;
+
+  /* --------------------------------------------------------------------------
+     3. Semantic & Gameplay State Colors (Always Paired with Shape + Word)
+     -------------------------------------------------------------------------- */
+  /* Tag Satisfied / Pass */
+  --walk-pass: #1b8a4b;
+  --walk-pass-bright: #34d378;
+  --walk-pass-surface: #e6f6ec;
+  --walk-pass-ink: #0f522c;
+
+  /* Rule Broken / Stumble / Walked Off */
+  --walk-fail: #c82333;
+  --walk-fail-bright: #ff5c6c;
+  --walk-fail-surface: #fdebec;
+  --walk-fail-ink: #7d111c;
+
+  /* Hint / Next Step Reveal */
+  --walk-hint: #d48806;
+  --walk-hint-bright: #ffc53d;
+  --walk-hint-surface: #fff7e0;
+  --walk-hint-ink: #6e4400;
+
+  /* --------------------------------------------------------------------------
+     4. Gradients, Shadows & Elevation
+     -------------------------------------------------------------------------- */
+  --walk-grad-key-white: linear-gradient(180deg, #ffffff 0%, #ece9e2 100%);
+  --walk-grad-key-white-c: linear-gradient(180deg, #ffffff 0%, #f5f1e8 100%);
+  --walk-grad-key-black: linear-gradient(180deg, #35312e 0%, #1c1a18 100%);
+  --walk-grad-rosewood: linear-gradient(180deg, #8a3d33 0%, #52241e 100%);
+
+  --walk-shadow-curb: 0 2px 0 rgba(29, 27, 26, 0.14);
+  --walk-shadow-card: 0 6px 18px rgba(29, 27, 26, 0.12), 0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  --walk-shadow-well: inset 0 3px 10px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.55);
+  --walk-shadow-keybed: inset 0 3px 8px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.55);
+  --walk-shadow-key-white: 0 3px 0 var(--walk-key-white-lip), 0 4px 6px rgba(0, 0, 0, 0.28);
+  --walk-shadow-key-black: 0 3px 0 var(--walk-key-black-lip), 0 4px 8px rgba(0, 0, 0, 0.5);
+  --walk-shadow-cta: 0 3px 0 var(--walk-magenta-press), 0 6px 14px rgba(224, 27, 109, 0.24);
+  --walk-shadow-modal: 0 22px 54px rgba(29, 27, 26, 0.38);
+
+  /* --------------------------------------------------------------------------
+     5. Typography Scale & Music Accidental Stack
+     -------------------------------------------------------------------------- */
+  --walk-font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+  --walk-font-chord: 'Space Grotesk', 'Noto Sans Symbols 2', 'WalkAccidental', system-ui, sans-serif;
+  --walk-font-mono: 'IBM Plex Mono', 'Noto Sans Symbols 2', 'WalkAccidental', ui-monospace, SFMono-Regular, monospace;
+  --walk-font-body: 'Plus Jakarta Sans', 'Noto Sans Symbols 2', 'WalkAccidental', system-ui, -apple-system, sans-serif;
+  --walk-font-music: 'Noto Sans Symbols 2', 'Noto Music', 'WalkAccidental', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+
+  --walk-text-2xs: 0.625rem;   /* 10px */
+  --walk-text-xs: 0.6875rem;   /* 11px */
+  --walk-text-sm: 0.8125rem;   /* 13px */
+  --walk-text-md: 0.9375rem;   /* 15px */
+  --walk-text-lg: 1.125rem;    /* 18px */
+  --walk-text-xl: 1.375rem;    /* 22px */
+  --walk-text-chord: 1.1875rem; /* 19px */
+
+  /* --------------------------------------------------------------------------
+     6. Spacing Grid (4px / 8px Base), Radii & Z-Index Stack
+     -------------------------------------------------------------------------- */
+  --walk-sp-1: 4px;
+  --walk-sp-2: 8px;
+  --walk-sp-3: 12px;
+  --walk-sp-4: 16px;
+  --walk-sp-5: 20px;
+  --walk-sp-6: 24px;
+  --walk-sp-8: 32px;
+
+  --walk-radius-xs: 4px;
+  --walk-radius-sm: 8px;
+  --walk-radius-md: 10px;
+  --walk-radius-lg: 14px;
+  --walk-radius-pill: 9999px;
+
+  --walk-bridge-h: 38px;
+  --walk-key-min-h: 44px;
+
+  --walk-z-base: 1;
+  --walk-z-grid: 10;
+  --walk-z-svg: 20;
+  --walk-z-notes: 30;
+  --walk-z-vfx: 40;
+  --walk-z-tags: 50;
+  --walk-z-hud: 60;
+  --walk-z-modal: 80;
+  --walk-z-toast: 100;
+
+  /* --------------------------------------------------------------------------
+     7. Motion Timings & Curves
+     -------------------------------------------------------------------------- */
+  --walk-dur-instant: 80ms;
+  --walk-dur-tap: 140ms;
+  --walk-dur-step: 220ms;
+  --walk-dur-reveal: 380ms;
+  --walk-dur-stroke: 950ms;
+  --walk-dur-stumble: 320ms;
+
+  --walk-ease-footstep: cubic-bezier(0.22, 1, 0.36, 1);
+  --walk-ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1.12);
+  --walk-ease-chalk: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ----------------------------------------------------------------------------
+   High-Contrast Mode (Matches 🟦/🟧 Share Card & Color-Blind Safe Palette)
+   ---------------------------------------------------------------------------- */
+[data-contrast="high"] {
+  --walk-pass: #1d6fe2;
+  --walk-pass-bright: #4da3ff;
+  --walk-pass-surface: #e4effd;
+  --walk-pass-ink: #0c3d87;
+
+  --walk-fail: #d95f02;
+  --walk-fail-bright: #ff8c2b;
+  --walk-fail-surface: #fff0e2;
+  --walk-fail-ink: #7a3300;
+}
+
+/* ----------------------------------------------------------------------------
+   Musical Accidental Helper (Prevents Cyrillic "ь" fallback on Windows)
+   ---------------------------------------------------------------------------- */
+.walk-acc {
+  font-family: var(--walk-font-music);
+  font-weight: 400;
+  font-style: normal;
+  display: inline-block;
+  line-height: 0.95;
+  vertical-align: 0.14em;
+  margin-inline: -0.02em 0.02em;
+}
+
+/* ----------------------------------------------------------------------------
+   Reduced Motion Overrides (Stepped Highlights, No Shake/Slide/Bounce)
+   ---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --walk-dur-tap: 0ms;
+    --walk-dur-step: 0ms;
+    --walk-dur-reveal: 120ms;
+    --walk-dur-stroke: 1ms;
+    --walk-dur-stumble: 0ms;
+  }
+}
+
+[data-reduced-motion="true"] {
+  --walk-dur-tap: 0ms;
+  --walk-dur-step: 0ms;
+  --walk-dur-reveal: 120ms;
+  --walk-dur-stroke: 1ms;
+  --walk-dur-stumble: 0ms;
+}

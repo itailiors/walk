@@ -1,0 +1,22 @@
+{
+  "name": "walk",
+  "private": true,
+  "version": "0.1.0",
+  "description": "WALK — daily walking-bass logic puzzle (Reharm Daily)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run test && vite build",
+    "paper": "vitest run -c vitest.paper.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3",
+    "vite": "8.3.7",
+    "vitest": "5.1.0"
+  }
+}

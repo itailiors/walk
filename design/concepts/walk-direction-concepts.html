@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WALK — Visual Direction Concepts</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Phone viewport shell: strict 390x844 interior */
+    .phone-scaler {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .compare-mode .phone-scaler {
+      width: 312px;
+      height: 676px;
+    }
+    .compare-mode .phone-frame {
+      transform: scale(0.8);
+      transform-origin: top center;
+    }
+    .focus-mode .phone-scaler {
+      width: 390px;
+      height: 844px;
+    }
+    .focus-mode .phone-frame {
+      transform: scale(1);
+      transform-origin: top center;
+    }
+
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      border-radius: 34px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(128, 128, 128, 0.28);
+    }
+
+    /* Common phone layout skeleton (390x844, zero internal scrolling) */
+    .walk-safe-top {
+      height: 10px;
+      flex-shrink: 0;
+    }
+    .walk-bridge {
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .walk-header {
+      height: 46px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+    .walk-chords {
+      height: 54px;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 34px repeat(4, 1fr);
+      align-items: end;
+      padding: 0 9px 6px 9px;
+      position: relative;
+    }
+    .walk-roll-wrap {
+      flex: 1;
+      min-height: 0;
+      margin: 0 8px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .walk-roll-grid {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: 34px repeat(16, 1fr);
+      grid-template-rows: repeat(16, 1fr);
+    }
+    .walk-beat-footer {
+      height: 22px;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 34px repeat(16, 1fr);
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .walk-toolbar {
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .walk-keyboard {
+      height: 118px;
+      flex-shrink: 0;
+      margin: 0 8px;
+      padding: 6px 14px 6px 14px;
+      position: relative;
+      display: flex;
+    }
+    .walk-dock {
+      height: 70px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      gap: 10px;
+    }
+    .walk-safe-bottom {
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Keyboard key geometry */
+    .kb-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      gap: 2px;
+    }
+    .kb-white {
+      flex: 1;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6px;
+      cursor: pointer;
+      transition: transform 80ms ease, filter 80ms ease;
+    }
+    .kb-white:active, .kb-white.is-pressed {
+      transform: translateY(2px);
+    }
+    .kb-black {
+      position: absolute;
+      top: 0;
+      width: 22px;
+      height: 62px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 5px;
+      cursor: pointer;
+      transition: transform 80ms ease;
+    }
+    .kb-black:active, .kb-black.is-pressed {
+      transform: translateY(2px);
+    }
+    .kb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .kb-label {
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    /* Chord symbol typography */
+    .chord-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      height: 100%;
+    }
+    .chord-main {
+      display: inline-flex;
+      align-items: baseline;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .chord-root { font-size: 19px; }
+    .chord-acc { font-size: 14px; vertical-align: 0.2em; margin-left: -1px; }
+    .chord-qual { font-size: 12px; font-weight: 600; margin-left: 1px; opacity: 0.78; }
+
+    .implied-pill {
+      position: absolute;
+      top: 0;
+      right: -8px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateY(4px) scale(0.92);
+      transition: opacity 260ms ease, transform 260ms ease;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 8;
+    }
+    .show-solved .implied-pill {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* =====================================================================
+       DIRECTION A: MIDNIGHT CROSSWALK
+       Warm Asphalt #1C1B19 | Chalk #F5F2EA | Rosewood #8E473A | Lime #C8FF2E
+       ===================================================================== */
+    .dir-crosswalk {
+      background-color: #1C1B19;
+      background-image:
+        radial-gradient(rgba(245, 242, 234, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.28) 1px, transparent 0);
+      background-size: 14px 14px, 9px 9px;
+      background-position: 0 0, 4px 5px;
+      color: #F5F2EA;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .dir-crosswalk .walk-bridge {
+      background: #262422;
+      border-bottom: 1px solid #47423C;
+      color: #A39B8F;
+    }
+    .dir-crosswalk .bridge-home { color: #F5F2EA; }
+    .dir-crosswalk .bridge-pill {
+      background: #312E2B;
+      color: #C8FF2E;
+      border: 1px solid #47423C;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+    .dir-crosswalk .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #262422;
+      border: 1px solid #47423C;
+      color: #F5F2EA;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dir-crosswalk .chord-cell.is-active .chord-root {
+      color: #C8FF2E;
+    }
+    .dir-crosswalk .implied-pill {
+      background: #C8FF2E;
+      color: #16190C;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .dir-crosswalk .tag-badge {
+      background: #2D2A26;
+      border: 1.5px solid #C8FF2E;
+      color: #C8FF2E;
+      border-radius: 5px;
+      padding: 2px 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+    }
+    .dir-crosswalk .walk-roll-wrap {
+      background: #22201D;
+      border: 1px solid #47423C;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .dir-crosswalk .roll-row-natural { background: rgba(245, 242, 234, 0.025); }
+    .dir-crosswalk .roll-row-c { background: rgba(142, 71, 58, 0.16); }
+    .dir-crosswalk .roll-cell { border-bottom: 1px solid rgba(255,255,255,0.045); border-right: 1px dashed rgba(245,242,234,0.07); }
+    .dir-crosswalk .roll-cell.bar-start { border-left: 2px solid #8E473A; }
+    .dir-crosswalk .roll-cell.is-selected-col { background: rgba(200, 255, 46, 0.09); }
+    .dir-crosswalk .roll-label { color: #9C9488; }
+    .dir-crosswalk .roll-label.is-c { color: #F5F2EA; font-weight: 700; }
+    .dir-crosswalk .walk-beat-footer { background: #191816; border-top: 1px solid #3D3833; color: #9C9488; }
+    .dir-crosswalk .beat-num.is-active { color: #C8FF2E; }
+    .dir-crosswalk .note-player {
+      background: #F5F2EA;
+      color: #1C1B19;
+      border-radius: 999px;
+      box-shadow: 0 0 0 1.5px rgba(245,242,234,0.3), 0 2px 5px rgba(0,0,0,0.5);
+    }
+    .dir-crosswalk .note-pin {
+      background: #8E473A;
+      color: #FAF4EB;
+      border: 1.5px solid #D99B8C;
+      border-radius: 4px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .dir-crosswalk .cursor-cell {
+      border: 2px solid #C8FF2E;
+      border-radius: 6px;
+      background: rgba(200, 255, 46, 0.16);
+      box-shadow: 0 0 10px rgba(200, 255, 46, 0.25);
+    }
+    .dir-crosswalk .interval-badge {
+      background: #2A2724;
+      border: 1px solid #575047;
+      color: #E3DDD2;
+    }
+    .dir-crosswalk .walk-toolbar { color: #A39B8F; }
+    .dir-crosswalk .tool-chip {
+      background: #262422;
+      border: 1px solid #47423C;
+      color: #F5F2EA;
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+    .dir-crosswalk .walk-keyboard {
+      background: #2C1815;
+      border: 1px solid #6B362C;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.55);
+    }
+    .dir-crosswalk .kb-white {
+      background: linear-gradient(180deg, #F3EFE6 0%, #E1DBD0 100%);
+      color: #24211D;
+      border-radius: 3px 3px 6px 6px;
+      box-shadow: 0 3px 0 #9D9589;
+    }
+    .dir-crosswalk .kb-white.is-c { background: linear-gradient(180deg, #FAF8F2 0%, #EAE4D8 100%); }
+    .dir-crosswalk .kb-black {
+      background: linear-gradient(180deg, #4D2722 0%, #2B1512 100%);
+      color: #E5DCD3;
+      border: 1px solid #754038;
+      border-radius: 0 0 5px 5px;
+      box-shadow: 0 3px 0 #140A08;
+    }
+    .dir-crosswalk .kb-dot { background: #1C1B19; box-shadow: 0 0 0 2px #C8FF2E; }
+    .dir-crosswalk .pip {
+      width: 12px; height: 12px; border-radius: 3px;
+      background: #C8FF2E; border: 1px solid #16190C;
+    }
+    .dir-crosswalk .hint-btn {
+      background: #262422; border: 1px solid #47423C; color: #F5F2EA;
+      border-radius: 10px; height: 44px; padding: 0 11px;
+    }
+    .dir-crosswalk .cta-walk {
+      background: #C8FF2E; color: #16190C;
+      border-radius: 12px; height: 48px;
+      font-weight: 800; letter-spacing: 0.04em;
+      box-shadow: 0 3px 0 #7FA612;
+    }
+
+    /* =====================================================================
+       DIRECTION B: BLUE NOTE CUT-PAPER
+       Letterpress Soot #181518 | Sleeve Cream #FAF5EC | Mahogany #6E2F38 | Hot Magenta #FF2E88
+       ===================================================================== */
+    .dir-bluenote {
+      background-color: #181518;
+      color: #FAF5EC;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .dir-bluenote .walk-bridge {
+      background: #241F24;
+      border-bottom: 2px solid #4D414B;
+      color: #B3A4AD;
+    }
+    .dir-bluenote .bridge-home { color: #FAF5EC; }
+    .dir-bluenote .bridge-pill {
+      background: #FF2E88;
+      color: #181518;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .dir-bluenote .icon-btn {
+      width: 30px; height: 30px;
+      background: #241F24;
+      border: 1.5px solid #FAF5EC;
+      color: #FAF5EC;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .dir-bluenote .chord-cell.is-active {
+      background: #6E2F38;
+      padding-bottom: 2px;
+    }
+    .dir-bluenote .chord-cell.is-active .chord-root {
+      color: #FAF5EC;
+    }
+    .dir-bluenote .implied-pill {
+      background: #FF2E88;
+      color: #181518;
+      border-radius: 0;
+      box-shadow: 2px 2px 0 #181518;
+    }
+    .dir-bluenote .tag-badge {
+      background: #FF2E88;
+      color: #181518;
+      padding: 2px 6px;
+      font-size: 9.5px;
+      font-weight: 900;
+      transform: rotate(-3deg);
+      box-shadow: 2px 2px 0 #000;
+    }
+    .dir-bluenote .walk-roll-wrap {
+      background: #201C20;
+      border: 2px solid #FAF5EC;
+      border-radius: 0;
+      box-shadow: 4px 4px 0 #000;
+    }
+    .dir-bluenote .roll-row-natural { background: rgba(250, 245, 236, 0.03); }
+    .dir-bluenote .roll-row-c { background: rgba(110, 47, 56, 0.28); }
+    .dir-bluenote .roll-cell { border-bottom: 1px solid rgba(250,245,236,0.08); border-right: 1px solid rgba(250,245,236,0.07); }
+    .dir-bluenote .roll-cell.bar-start { border-left: 2.5px solid #FF2E88; }
+    .dir-bluenote .roll-cell.is-selected-col { background: rgba(255, 46, 136, 0.14); }
+    .dir-bluenote .roll-label { color: #B3A4AD; }
+    .dir-bluenote .roll-label.is-c { color: #FF2E88; font-weight: 800; }
+    .dir-bluenote .walk-beat-footer { background: #181518; border-top: 2px solid #4D414B; color: #B3A4AD; }
+    .dir-bluenote .beat-num.is-active { color: #FF2E88; font-weight: 900; }
+    .dir-bluenote .note-player {
+      background: #FAF5EC;
+      color: #181518;
+      border-radius: 2px;
+      transform: rotate(-2deg);
+      box-shadow: 2px 2px 0 #FF2E88;
+    }
+    .dir-bluenote .note-pin {
+      background: #6E2F38;
+      color: #FAF5EC;
+      border: 2px solid #FAF5EC;
+      border-radius: 0;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .dir-bluenote .cursor-cell {
+      border: 2px solid #FF2E88;
+      background: rgba(255, 46, 136, 0.22);
+    }
+    .dir-bluenote .interval-badge {
+      background: #181518;
+      border: 1.5px solid #FAF5EC;
+      color: #FAF5EC;
+      border-radius: 0;
+    }
+    .dir-bluenote .walk-toolbar { color: #FAF5EC; }
+    .dir-bluenote .tool-chip {
+      background: #241F24;
+      border: 1.5px solid #FAF5EC;
+      color: #FAF5EC;
+      padding: 3px 8px;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .dir-bluenote .walk-keyboard {
+      background: #3B1C23;
+      border: 2px solid #FAF5EC;
+      border-radius: 0;
+      box-shadow: 4px 4px 0 #000;
+    }
+    .dir-bluenote .kb-white {
+      background: #FAF5EC;
+      color: #181518;
+      border: 1.5px solid #181518;
+      border-radius: 0;
+    }
+    .dir-bluenote .kb-black {
+      background: #2E131B;
+      color: #FAF5EC;
+      border: 1.5px solid #FAF5EC;
+      border-radius: 0;
+    }
+    .dir-bluenote .kb-dot { background: #FF2E88; border: 1.5px solid #181518; }
+    .dir-bluenote .pip {
+      width: 12px; height: 12px;
+      background: #FF2E88; border: 1.5px solid #FAF5EC;
+      transform: rotate(-4deg);
+    }
+    .dir-bluenote .hint-btn {
+      background: #241F24; border: 1.5px solid #FAF5EC; color: #FAF5EC;
+      height: 44px; padding: 0 11px; box-shadow: 2px 2px 0 #000;
+    }
+    .dir-bluenote .cta-walk {
+      background: #FF2E88; color: #181518;
+      border: 2px solid #FAF5EC;
+      height: 48px;
+      font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    /* =====================================================================
+       DIRECTION C: DAYLIGHT SIDEWALK
+       Poured Concrete #D8D5CD | Recessed Asphalt Roll #21201E | Rosewood #7A352C | Street Magenta #E01B6D
+       ===================================================================== */
+    .dir-sidewalk {
+      background-color: #D8D5CD;
+      background-image:
+        radial-gradient(rgba(29, 27, 26, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 0);
+      background-size: 16px 16px, 11px 11px;
+      background-position: 0 0, 5px 5px;
+      color: #1D1B1A;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .dir-sidewalk .walk-bridge {
+      background: #E6E3DC;
+      border-bottom: 1px solid #B3ADA3;
+      color: #5E5851;
+    }
+    .dir-sidewalk .bridge-home { color: #1D1B1A; }
+    .dir-sidewalk .bridge-pill {
+      background: #1D1B1A;
+      color: #F4F2EC;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+    .dir-sidewalk .icon-btn {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: #F4F2EC;
+      border: 1px solid #B3ADA3;
+      color: #1D1B1A;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .dir-sidewalk .chord-cell.is-active .chord-root {
+      color: #E01B6D;
+    }
+    .dir-sidewalk .implied-pill {
+      background: #E01B6D;
+      color: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(29, 27, 26, 0.25);
+    }
+    .dir-sidewalk .tag-badge {
+      background: #F4F2EC;
+      border: 1.5px solid #E01B6D;
+      color: #B81257;
+      border-radius: 6px;
+      padding: 2px 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.16);
+    }
+    /* Recessed dark asphalt slab inside daylight concrete */
+    .dir-sidewalk .walk-roll-wrap {
+      background: #21201E;
+      border: 2px solid #7A352C;
+      border-radius: 10px;
+      box-shadow: inset 0 3px 10px rgba(0,0,0,0.55), 0 2px 0 rgba(255,255,255,0.5);
+    }
+    .dir-sidewalk .roll-row-natural { background: rgba(255, 255, 255, 0.03); }
+    .dir-sidewalk .roll-row-c { background: rgba(122, 53, 44, 0.22); }
+    .dir-sidewalk .roll-cell { border-bottom: 1px solid rgba(255,255,255,0.055); border-right: 1px dashed rgba(255,255,255,0.08); }
+    .dir-sidewalk .roll-cell.bar-start { border-left: 2px solid #A8574B; }
+    .dir-sidewalk .roll-cell.is-selected-col { background: rgba(224, 27, 109, 0.16); }
+    .dir-sidewalk .roll-label { color: #B4AEA4; }
+    .dir-sidewalk .roll-label.is-c { color: #FFFFFF; font-weight: 700; }
+    .dir-sidewalk .walk-beat-footer { background: #2B2825; border-top: 1px solid #4A433D; color: #B4AEA4; }
+    .dir-sidewalk .beat-num.is-active { color: #FF78AE; font-weight: 800; }
+    .dir-sidewalk .note-player {
+      background: #FAF8F4;
+      color: #1D1B1A;
+      border-radius: 999px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.45);
+    }
+    .dir-sidewalk .note-pin {
+      background: #7A352C;
+      color: #FAF8F4;
+      border: 1.5px solid #E5B4A8;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.45);
+    }
+    .dir-sidewalk .cursor-cell {
+      border: 2px solid #FF599D;
+      border-radius: 6px;
+      background: rgba(224, 27, 109, 0.24);
+    }
+    .dir-sidewalk .interval-badge {
+      background: #302D2A;
+      border: 1px solid #696057;
+      color: #F4F2EC;
+    }
+    .dir-sidewalk .walk-toolbar { color: #5E5851; }
+    .dir-sidewalk .tool-chip {
+      background: #F4F2EC;
+      border: 1px solid #B3ADA3;
+      color: #1D1B1A;
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+    .dir-sidewalk .walk-keyboard {
+      background: #52241E;
+      border: 1px solid #381713;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .dir-sidewalk .kb-white {
+      background: linear-gradient(180deg, #FFFFFF 0%, #ECE9E2 100%);
+      color: #1D1B1A;
+      border-radius: 3px 3px 6px 6px;
+      box-shadow: 0 3px 0 #9E988E;
+    }
+    .dir-sidewalk .kb-black {
+      background: linear-gradient(180deg, #332F2C 0%, #1C1A18 100%);
+      color: #ECE9E2;
+      border: 1px solid #4A443F;
+      border-radius: 0 0 5px 5px;
+      box-shadow: 0 3px 0 #0E0D0C;
+    }
+    .dir-sidewalk .kb-dot { background: #E01B6D; box-shadow: 0 0 0 1.5px #FFFFFF; }
+    .dir-sidewalk .pip {
+      width: 12px; height: 12px; border-radius: 999px;
+      background: #E01B6D; border: 1.5px solid #1D1B1A;
+    }
+    .dir-sidewalk .hint-btn {
+      background: #F4F2EC; border: 1px solid #B3ADA3; color: #1D1B1A;
+      border-radius: 10px; height: 44px; padding: 0 11px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .dir-sidewalk .cta-walk {
+      background: #E01B6D; color: #FFFFFF;
+      border-radius: 12px; height: 48px;
+      font-weight: 800; letter-spacing: 0.04em;
+      box-shadow: 0 3px 0 #980F48;
+    }
+
+    /* SVG path transitions */
+    .solved-only {
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+    .show-solved .solved-only {
+      opacity: 1;
+    }
+    .midplay-only {
+      opacity: 1;
+      transition: opacity 200ms ease;
+    }
+    .show-solved .midplay-only {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-4 md:p-6">
+  <div class="max-w-[1380px] mx-auto space-y-5">
+    <!-- Top Studio Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">Step 1 · Visual Alignment</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Mock Puzzle: Friday #4 · Cmaj7 | A7 | Dm7 | D♭7</span>
+        </div>
+        <h1 class="text-xl font-bold mt-1.5 tracking-tight">WALK — Three Visual Direction Concepts</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          All three concepts fit inside a 390×844 phone viewport with zero scrolling, ≥44px piano keys, colour-blind-safe shape+word badges, and distinct palettes from every Reharm Daily sibling.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg bg-[var(--card)] border border-[var(--border)] p-1 text-xs font-medium" role="group" aria-label="View mode">
+          <button data-view="compare" class="view-btn px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] transition">Compare All 3</button>
+          <button data-view="a" class="view-btn px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Focus A (1:1)</button>
+          <button data-view="b" class="view-btn px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Focus B (1:1)</button>
+          <button data-view="c" class="view-btn px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Focus C (1:1)</button>
+        </div>
+
+        <button id="toggle-solved" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold transition flex items-center gap-2">
+          <span id="solved-dot" class="w-2.5 h-2.5 rounded-full bg-[var(--muted-foreground)]"></span>
+          <span>Preview Solved Stroke + Reharm Reveal</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Concepts Container -->
+    <main id="concepts-grid" class="compare-mode grid grid-cols-1 lg:grid-cols-3 gap-6 items-start justify-items-center">
+      <!-- Populated cleanly via template script so all 3 mocks share exact puzzle data -->
+    </main>
+  </div>
+
+  <script>
+    const PITCHES = [
+      { label: 'D♭3', natural: false, isC: false },
+      { label: 'C3',  natural: true,  isC: true  },
+      { label: 'B2',  natural: true,  isC: false },
+      { label: 'B♭2', natural: false, isC: false },
+      { label: 'A2',  natural: true,  isC: false },
+      { label: 'A♭2', natural: false, isC: false },
+      { label: 'G2',  natural: true,  isC: false },
+      { label: 'F♯2', natural: false, isC: false },
+      { label: 'F2',  natural: true,  isC: false },
+      { label: 'E2',  natural: true,  isC: false },
+      { label: 'E♭2', natural: false, isC: false },
+      { label: 'D2',  natural: true,  isC: false },
+      { label: 'D♭2', natural: false, isC: false },
+      { label: 'C2',  natural: true,  isC: true  },
+      { label: 'B1',  natural: true,  isC: false },
+      { label: 'B♭1', natural: false, isC: false },
+    ];
+
+    // Exact Friday worked example (Cmaj7 | A7 | Dm7 | Db7), 10/16 mid-play + 6 solved-preview notes
+    const MIDPLAY_NOTES = [
+      { beat: 0, row: 13, name: 'C2',  pin: false },
+      { beat: 1, row: 9,  name: 'E2',  pin: false },
+      { beat: 2, row: 6,  name: 'G2',  pin: false },
+      { beat: 3, row: 3,  name: 'B♭2', pin: false },
+      { beat: 4, row: 4,  name: 'A2',  pin: false },
+      { beat: 5, row: 9,  name: 'E2',  pin: false },
+      { beat: 6, row: 6,  name: 'G2',  pin: true  },
+      { beat: 7, row: 10, name: 'E♭2', pin: false },
+      { beat: 8, row: 11, name: 'D2',  pin: false },
+      { beat: 14, row: 8, name: 'F2',  pin: true  },
+    ];
+
+    const SOLVED_EXTRA = [
+      { beat: 9,  row: 8,  name: 'F2',  pin: false },
+      { beat: 10, row: 4,  name: 'A2',  pin: false },
+      { beat: 11, row: 1,  name: 'C3',  pin: false },
+      { beat: 12, row: 0,  name: 'D♭3', pin: false },
+      { beat: 13, row: 5,  name: 'A♭2', pin: false },
+      { beat: 15, row: 12, name: 'D♭2', pin: false },
+    ];
+
+    const MIDPLAY_INTERVALS = [
+      { b1: 0, r1: 13, b2: 1, r2: 9,  val: 4 },
+      { b1: 1, r1: 9,  b2: 2, r2: 6,  val: 3 },
+      { b1: 2, r1: 6,  b2: 3, r2: 3,  val: 3 },
+      { b1: 3, r1: 3,  b2: 4, r2: 4,  val: 1 },
+      { b1: 4, r1: 4,  b2: 5, r2: 9,  val: 5 },
+      { b1: 5, r1: 9,  b2: 6, r2: 6,  val: 3 },
+      { b1: 6, r1: 6,  b2: 7, r2: 10, val: 4 },
+      { b1: 7, r1: 10, b2: 8, r2: 11, val: 1 },
+    ];
+
+    const SOLVED_EXTRA_INTERVALS = [
+      { b1: 8,  r1: 11, b2: 9,  r2: 8,  val: 3 },
+      { b1: 9,  r1: 8,  b2: 10, r2: 4,  val: 4 },
+      { b1: 10, r1: 4,  b2: 11, r2: 1,  val: 3 },
+      { b1: 11, r1: 1,  b2: 12, r2: 0,  val: 1 },
+      { b1: 12, r1: 0,  b2: 13, r2: 5,  val: 5 },
+      { b1: 13, r1: 5,  b2: 14, r2: 8,  val: 3 },
+      { b1: 14, r1: 8,  b2: 15, r2: 12, val: 4 },
+    ];
+
+    // Dm7 chord tones inside Bb1..Db3 -> C2, D2, F2, A2, C3
+    const DM7_TONES = new Set(['C2', 'D2', 'F2', 'A2', 'C3']);
+
+    const WHITE_KEYS = [
+      { label: 'B1', isC: false },
+      { label: 'C2', isC: true  },
+      { label: 'D2', isC: false },
+      { label: 'E2', isC: false },
+      { label: 'F2', isC: false },
+      { label: 'G2', isC: false },
+      { label: 'A2', isC: false },
+      { label: 'B2', isC: false },
+      { label: 'C3', isC: true  },
+    ];
+
+    const BLACK_KEYS = [
+      { label: 'B♭1', posPct: 0 },
+      { label: 'D♭2', posPct: 22.222 },
+      { label: 'E♭2', posPct: 33.333 },
+      { label: 'F♯2', posPct: 55.556 },
+      { label: 'A♭2', posPct: 66.667 },
+      { label: 'B♭2', posPct: 77.778 },
+      { label: 'D♭3', posPct: 100 },
+    ];
+
+    const DIRECTIONS = [
+      {
+        id: 'a',
+        cls: 'dir-crosswalk',
+        code: 'Direction A',
+        title: 'Midnight Crosswalk',
+        pitch: 'Late-night sidewalk asphalt, chalk hopscotch marks, rosewood upright-bass inlays, and pedestrian-signal lime.',
+        accentStroke: '#C8FF2E',
+        chalkStroke: '#F5F2EA',
+        fonts: 'Archivo Black (Display) · Space Grotesk (Chords) · IBM Plex Mono (Notes) · DM Sans (Body)',
+        wordmarkSvg: `
+          <svg width="86" height="24" viewBox="0 0 86 24" fill="none" aria-label="WALK">
+            <text x="0" y="18" fill="#F5F2EA" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="20" letter-spacing="1.5">WALK</text>
+            <rect x="1" y="21" width="16" height="2.5" rx="1" fill="#C8FF2E"/>
+            <rect x="21" y="21" width="16" height="2.5" rx="1" fill="#C8FF2E" opacity="0.7"/>
+            <rect x="41" y="21" width="16" height="2.5" rx="1" fill="#C8FF2E" opacity="0.4"/>
+            <rect x="61" y="21" width="14" height="2.5" rx="1" fill="#8E473A"/>
+          </svg>
+        `,
+        swatches: [
+          { name: 'Asphalt', hex: '#1C1B19' },
+          { name: 'Surface', hex: '#262422' },
+          { name: 'Chalk', hex: '#F5F2EA' },
+          { name: 'Rosewood', hex: '#8E473A' },
+          { name: 'Signal Lime', hex: '#C8FF2E' },
+        ],
+        bridge: {
+          bg: '#1C1B19', surface: '#262422', elevated: '#312E2B', border: '#47423C',
+          text: '#F5F2EA', muted: '#A39B8F', accent: '#C8FF2E', accentInk: '#16190C'
+        }
+      },
+      {
+        id: 'b',
+        cls: 'dir-bluenote',
+        code: 'Direction B',
+        title: 'Blue Note Cut-Paper',
+        pitch: '1959 Reid Miles LP sleeve meets Saul Bass cut-paper motion: hard ink blocks, letterpress soot, mahogany, and hot magenta.',
+        accentStroke: '#FF2E88',
+        chalkStroke: '#FAF5EC',
+        fonts: 'Oswald / Anton (Display) · Space Grotesk (Chords) · JetBrains Mono (Notes) · Work Sans (Body)',
+        wordmarkSvg: `
+          <svg width="88" height="26" viewBox="0 0 88 26" fill="none" aria-label="WALK">
+            <rect x="0" y="2" width="20" height="21" fill="#FF2E88"/>
+            <text x="3" y="19" fill="#181518" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="18">W</text>
+            <text x="23" y="21" fill="#FAF5EC" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="21" letter-spacing="1">ALK</text>
+            <rect x="69" y="4" width="16" height="4" fill="#6E2F38"/>
+          </svg>
+        `,
+        swatches: [
+          { name: 'Soot', hex: '#181518' },
+          { name: 'Sleeve Stock', hex: '#FAF5EC' },
+          { name: 'Mahogany', hex: '#6E2F38' },
+          { name: 'Hot Magenta', hex: '#FF2E88' },
+          { name: 'Muted Ink', hex: '#B3A4AD' },
+        ],
+        bridge: {
+          bg: '#181518', surface: '#241F24', elevated: '#322B32', border: '#4D414B',
+          text: '#FAF5EC', muted: '#B3A4AD', accent: '#FF2E88', accentInk: '#181518'
+        }
+      },
+      {
+        id: 'c',
+        cls: 'dir-sidewalk',
+        code: 'Direction C',
+        title: 'Daylight Sidewalk',
+        pitch: 'Poured concrete chrome ("the floor everyone stands on") framing a recessed dark asphalt roll, satin rosewood, and street magenta.',
+        accentStroke: '#FF599D',
+        chalkStroke: '#FAF8F4',
+        fonts: 'Syne (Display) · Space Grotesk (Chords) · IBM Plex Mono (Notes) · Plus Jakarta Sans (Body)',
+        wordmarkSvg: `
+          <svg width="92" height="24" viewBox="0 0 92 24" fill="none" aria-label="WALK">
+            <text x="0" y="18" fill="#1D1B1A" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" letter-spacing="1.5">WALK</text>
+            <circle cx="77" cy="9" r="3" fill="#E01B6D"/>
+            <circle cx="85" cy="15" r="3" fill="#7A352C"/>
+          </svg>
+        `,
+        swatches: [
+          { name: 'Concrete', hex: '#D8D5CD' },
+          { name: 'Roll Slate', hex: '#21201E' },
+          { name: 'Rosewood', hex: '#7A352C' },
+          { name: 'Street Magenta', hex: '#E01B6D' },
+          { name: 'Curb Ink', hex: '#1D1B1A' },
+        ],
+        bridge: {
+          bg: '#D8D5CD', surface: '#E6E3DC', elevated: '#F4F2EC', border: '#B3ADA3',
+          text: '#1D1B1A', muted: '#5E5851', accent: '#E01B6D', accentInk: '#FFFFFF'
+        }
+      }
+    ];
+
+    function renderGridCells() {
+      let html = '';
+      for (let r = 0; r < 16; r++) {
+        const p = PITCHES[r];
+        const rowCls = p.isC ? 'roll-row-c' : (p.natural ? 'roll-row-natural' : '');
+        html += `<div class="roll-label flex items-center justify-end pr-1.5 text-[9.5px] font-mono tabular-nums ${p.isC ? 'is-c' : ''} ${rowCls}">${p.label}</div>`;
+        for (let b = 0; b < 16; b++) {
+          const isBarStart = b > 0 && b % 4 === 0 ? 'bar-start' : '';
+          const isSelectedCol = b === 9 ? 'is-selected-col' : '';
+          const isCursor = b === 9 && r === 8;
+          html += `<div class="roll-cell relative ${rowCls} ${isBarStart} ${isSelectedCol}">
+            ${isCursor ? `<div class="cursor-cell midplay-only absolute inset-[2px] flex items-center justify-center"><span class="text-[8px] font-bold opacity-80">?</span></div>` : ''}
+          </div>`;
+        }
+      }
+      return html;
+    }
+
+    function renderBeatFooter() {
+      let html = `<div class="text-center text-[9px] opacity-60">♩</div>`;
+      for (let b = 0; b < 16; b++) {
+        const beatInBar = (b % 4) + 1;
+        const isActive = b === 9 ? 'is-active' : '';
+        html += `<div class="beat-num text-center ${isActive}">${beatInBar}</div>`;
+      }
+      return html;
+    }
+
+    function buildSvgOverlay(dir) {
+      // ViewBox aligned strictly to the 16-col x 16-row plot area (right of 34px label column)
+      // 16 cols -> x = (b + 0.5) * 100 / 16 in [0..1600] x [0..1600]
+      const cx = (b) => b * 100 + 50;
+      const cy = (r) => r * 100 + 50;
+
+      const midPts = MIDPLAY_NOTES.filter(n => n.beat <= 8).map(n => `${cx(n.beat)},${cy(n.row)}`).join(' ');
+      const fullPts = [...MIDPLAY_NOTES, ...SOLVED_EXTRA]
+        .sort((a, b) => a.beat - b.beat)
+        .map(n => `${cx(n.beat)},${cy(n.row)}`)
+        .join(' ');
+
+      const renderIntervals = (list, extraCls) => list.map(seg => {
+        const mx = (cx(seg.b1) + cx(seg.b2)) / 2;
+        const my = (cy(seg.r1) + cy(seg.r2)) / 2;
+        return `
+          <g class="${extraCls}" transform="translate(${mx}, ${my})">
+            <rect x="-34" y="-34" width="68" height="68" rx="16" fill="${dir.id === 'b' ? '#181518' : '#262422'}" stroke="${dir.id === 'b' ? '#FAF5EC' : '#665E55'}" stroke-width="5"/>
+            <text x="0" y="15" text-anchor="middle" fill="#F5F2EA" font-family="ui-monospace, monospace" font-weight="700" font-size="44">${seg.val}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg class="absolute top-0 bottom-0 right-0 pointer-events-none" style="left: 34px; width: calc(100% - 34px); height: 100%;" viewBox="0 0 1600 1600" preserveAspectRatio="none">
+          <!-- Midplay connecting stroke (beats 0..8) -->
+          <polyline class="midplay-only" points="${midPts}" fill="none" stroke="${dir.chalkStroke}" stroke-opacity="0.72" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Full solved continuous stroke -->
+          <polyline class="solved-only" points="${fullPts}" fill="none" stroke="${dir.accentStroke}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Loop closing dashed vector Db2 -> C2 -->
+          <line class="solved-only" x1="${cx(15)}" y1="${cy(12)}" x2="1600" y2="${cy(12.5)}" stroke="${dir.accentStroke}" stroke-width="9" stroke-dasharray="20 16"/>
+          <line class="solved-only" x1="0" y1="${cy(12.5)}" x2="${cx(0)}" y2="${cy(13)}" stroke="${dir.accentStroke}" stroke-width="9" stroke-dasharray="20 16"/>
+        </svg>
+        <svg class="absolute top-0 bottom-0 right-0 pointer-events-none" style="left: 34px; width: calc(100% - 34px); height: 100%;" viewBox="0 0 1600 1600" preserveAspectRatio="none">
+          ${renderIntervals(MIDPLAY_INTERVALS, '')}
+          ${renderIntervals(SOLVED_EXTRA_INTERVALS, 'solved-only')}
+        </svg>
+      `;
+    }
+
+    function renderNotesOverlay() {
+      const renderChip = (n, cls) => {
+        const leftPct = ((n.beat + 0.5) / 16) * 100;
+        const topPct = ((n.row + 0.5) / 16) * 100;
+        const chipCls = n.pin ? 'note-pin' : 'note-player';
+        return `
+          <div class="${cls} ${chipCls} absolute flex items-center justify-center font-mono font-bold text-[8.5px] leading-none"
+               style="left: ${leftPct}%; top: ${topPct}%; width: 20px; height: 16px; transform: translate(-50%, -50%);">
+            ${n.pin ? '◆' : n.name.replace(/[0-9]/g, '')}
+          </div>
+        `;
+      };
+      return `
+        <div class="absolute top-0 bottom-0 right-0 pointer-events-none" style="left: 34px;">
+          ${MIDPLAY_NOTES.map(n => renderChip(n, '')).join('')}
+          ${SOLVED_EXTRA.map(n => renderChip(n, 'solved-only')).join('')}
+        </div>
+      `;
+    }
+
+    function renderKeyboard() {
+      const whites = WHITE_KEYS.map(k => {
+        const hasDot = DM7_TONES.has(k.label);
+        return `
+          <button type="button" class="kb-white ${k.isC ? 'is-c' : ''}" data-note="${k.label}">
+            ${hasDot ? '<span class="kb-dot" title="Dm7 chord tone"></span>' : ''}
+            <span class="kb-label font-mono">${k.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const blacks = BLACK_KEYS.map(k => {
+        const hasDot = DM7_TONES.has(k.label);
+        return `
+          <button type="button" class="kb-black" data-note="${k.label}" style="left: calc(${k.posPct}% - 11px);">
+            ${hasDot ? '<span class="kb-dot"></span>' : ''}
+            <span class="kb-label font-mono text-[8px]">${k.label.replace(/[0-9]/g, '')}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `<div class="kb-track">${whites}${blacks}</div>`;
+    }
+
+    function renderConceptCard(dir) {
+      return `
+        <section class="flex flex-col items-center gap-4 w-full" data-concept="${dir.id}">
+          <div class="phone-scaler">
+            <div class="phone-frame ${dir.cls}">
+              <div class="walk-safe-top"></div>
+
+              <!-- 38px Reharm Daily Bridge Strip -->
+              <div class="walk-bridge">
+                <span class="bridge-home">← Reharm Daily</span>
+                <span class="bridge-pill">Daily sheet</span>
+              </div>
+
+              <!-- Header -->
+              <div class="walk-header">
+                <div class="flex items-center gap-2.5">
+                  ${dir.wordmarkSvg}
+                  <span class="text-[11px] font-medium opacity-75">#4 · Fri · Tritone sub</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" class="icon-btn text-xs font-bold" aria-label="Help">?</button>
+                  <button type="button" class="icon-btn" aria-label="Mute toggle">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                      <line x1="23" y1="9" x2="17" y2="15"/>
+                      <line x1="17" y1="9" x2="23" y2="15"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Chord Row + Barline SUB Tag -->
+              <div class="walk-chords">
+                <div class="text-[9px] font-mono opacity-55 pb-1 pl-1">B♭1–D♭3</div>
+
+                <div class="chord-cell">
+                  <span class="implied-pill">B♭7</span>
+                  <div class="chord-main"><span class="chord-root">C</span><span class="chord-qual">maj7</span></div>
+                </div>
+
+                <div class="chord-cell">
+                  <span class="implied-pill">E♭7</span>
+                  <div class="chord-main"><span class="chord-root">A</span><span class="chord-qual">7</span></div>
+                </div>
+
+                <div class="chord-cell is-active">
+                  <span class="implied-pill">C°7</span>
+                  <div class="chord-main"><span class="chord-root">D</span><span class="chord-qual">m7</span></div>
+                </div>
+
+                <div class="chord-cell">
+                  <span class="implied-pill">(D♭)</span>
+                  <div class="chord-main"><span class="chord-root">D</span><span class="chord-acc">♭</span><span class="chord-qual">7</span></div>
+                </div>
+
+                <!-- Barline 1->2 SUB Tag -->
+                <div class="tag-badge absolute flex items-center gap-0.5 pointer-events-none" style="left: calc(43px + (100% - 52px) * 0.25); bottom: 2px; transform: translateX(-50%); z-index: 9;">
+                  <span>✓</span><span>↘</span><span>SUB</span>
+                </div>
+              </div>
+
+              <!-- 16-Beat x 16-Pitch Piano Roll -->
+              <div class="walk-roll-wrap">
+                <div class="walk-roll-grid">
+                  ${renderGridCells()}
+                  ${buildSvgOverlay(dir)}
+                  ${renderNotesOverlay()}
+                </div>
+                <div class="walk-beat-footer">
+                  ${renderBeatFooter()}
+                </div>
+              </div>
+
+              <!-- Mini Beat Toolbar -->
+              <div class="walk-toolbar">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-[10.5px] font-bold">BAR 3 · BEAT 2 · Dm7</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="tool-chip text-[10px]">◀</span>
+                  <span class="tool-chip text-[10px]">▶</span>
+                  <span class="tool-chip text-[10px]">▶ Bar</span>
+                  <span class="tool-chip text-[10px]">Clear</span>
+                </div>
+              </div>
+
+              <!-- Keyboard Strip (Bb1-Db3, keys >= 44px) -->
+              <div class="walk-keyboard">
+                ${renderKeyboard()}
+              </div>
+
+              <!-- Action Dock -->
+              <div class="walk-dock">
+                <div class="flex items-center gap-2.5">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-1">
+                      <span class="pip"></span>
+                      <span class="pip"></span>
+                      <span class="pip"></span>
+                    </div>
+                    <span class="text-[9.5px] font-bold tracking-wider uppercase opacity-75">3 Takes</span>
+                  </div>
+                  <button type="button" class="hint-btn flex items-center gap-1 text-xs font-bold">
+                    <span>💡</span><span class="font-mono">3</span>
+                  </button>
+                </div>
+
+                <button type="button" class="cta-walk flex-1 flex items-center justify-between px-4 text-sm">
+                  <span>WALK IT</span>
+                  <span class="font-mono text-xs opacity-80 midplay-only">10/16</span>
+                  <span class="font-mono text-xs solved-only">★ PURE</span>
+                </button>
+              </div>
+
+              <div class="walk-safe-bottom"></div>
+            </div>
+          </div>
+
+          <!-- Spec Breakdown Card -->
+          <article class="w-full max-w-[390px] rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">${dir.code}</div>
+                <h2 class="text-base font-bold text-[var(--foreground)]">${dir.title}</h2>
+              </div>
+              <button type="button" data-focus="${dir.id}" class="focus-card-btn px-2.5 py-1 rounded border border-[var(--border)] text-[11px] font-medium hover:border-[var(--primary)] transition">
+                Inspect 1:1
+              </button>
+            </div>
+
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${dir.pitch}</p>
+
+            <div>
+              <div class="text-[11px] font-semibold mb-1.5">Palette</div>
+              <div class="grid grid-cols-5 gap-1.5">
+                ${dir.swatches.map(s => `
+                  <div class="space-y-1">
+                    <div class="h-6 rounded border border-[var(--border)]" style="background:${s.hex};"></div>
+                    <div class="text-[10px] leading-tight font-medium truncate">${s.name}</div>
+                    <div class="text-[9.5px] font-mono text-[var(--muted-foreground)]">${s.hex}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border)] space-y-1">
+              <div class="text-[11px] font-semibold">Planned Typography</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${dir.fonts}</div>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border)]">
+              <div class="text-[11px] font-semibold mb-1">8 Bridge Tokens</div>
+              <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 font-mono text-[10px] text-[var(--muted-foreground)]">
+                <span>--bridge-bg: ${dir.bridge.bg}</span>
+                <span>--bridge-text: ${dir.bridge.text}</span>
+                <span>--bridge-surface: ${dir.bridge.surface}</span>
+                <span>--bridge-muted: ${dir.bridge.muted}</span>
+                <span>--bridge-elevated: ${dir.bridge.elevated}</span>
+                <span>--bridge-accent: ${dir.bridge.accent}</span>
+                <span>--bridge-border: ${dir.bridge.border}</span>
+                <span>--bridge-accent-ink: ${dir.bridge.accentInk}</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      `;
+    }
+
+    const grid = document.getElementById('concepts-grid');
+    grid.innerHTML = DIRECTIONS.map(renderConceptCard).join('');
+
+    // View mode switching (Compare All 3 vs Focus A/B/C at true 390x844)
+    const viewButtons = document.querySelectorAll('.view-btn');
+    const sections = document.querySelectorAll('[data-concept]');
+
+    function setView(mode) {
+      viewButtons.forEach(btn => {
+        const active = btn.dataset.view === mode;
+        btn.className = active
+          ? 'view-btn px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+          : 'view-btn px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition';
+      });
+
+      if (mode === 'compare') {
+        grid.className = 'compare-mode grid grid-cols-1 lg:grid-cols-3 gap-6 items-start justify-items-center';
+        sections.forEach(s => s.classList.remove('hidden'));
+      } else {
+        grid.className = 'focus-mode flex justify-center items-start';
+        sections.forEach(s => {
+          s.classList.toggle('hidden', s.dataset.concept !== mode);
+        });
+      }
+    }
+
+    viewButtons.forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)));
+    document.querySelectorAll('.focus-card-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setView(btn.dataset.focus);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Solved stroke + implied chord preview toggle
+    const toggleSolvedBtn = document.getElementById('toggle-solved');
+    const solvedDot = document.getElementById('solved-dot');
+    let isSolvedPreview = false;
+
+    toggleSolvedBtn.addEventListener('click', () => {
+      isSolvedPreview = !isSolvedPreview;
+      grid.classList.toggle('show-solved', isSolvedPreview);
+      solvedDot.style.background = isSolvedPreview ? 'var(--primary)' : 'var(--muted-foreground)';
+    });
+
+    // Lightweight tactile press preview on keys
+    grid.addEventListener('pointerdown', (e) => {
+      const key = e.target.closest('.kb-white, .kb-black');
+      if (!key) return;
+      key.classList.add('is-pressed');
+      setTimeout(() => key.classList.remove('is-pressed'), 160);
+    });
+  </script>
+</body>
+</html>
