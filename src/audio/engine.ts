@@ -1,4 +1,4 @@
-// WALK audio: the Reharm sound (sampled Rhodes comp, soft triangle bass, lo-fi kick / rim / hat pulse)
+// WALK audio: the Reharm sound (sampled Rhodes comp, Reharm's triangle bass, lo-fi kick / rim / hat pulse)
 // on plain Web Audio, no runtime deps. Samples are Reharm's FluidR3 Rhodes MP3s (public/assets/samples);
 // an FM electric piano with Reharm's Rhodes preset plays until they decode.
 // iOS: unlock() must run synchronously inside a tap (audioSession, silent <audio> loop, resume).
@@ -209,7 +209,11 @@ export class WalkAudio {
     this.track(mod);
   }
 
-  /** Soft triangle bass pluck (Reharm's bass, with a short filter snap). */
+  /**
+   * Reharm's bass: one plain triangle through the lo-fi bus, envelope A 10 ms / D 400 ms / S 0.55.
+   * No sub sine, no filter sweep (that was the 808 boom). A faint octave-up triangle keeps the
+   * pitch readable on phone speakers without adding weight.
+   */
   private bass(midi: number, t: number, dur: number, vel: number): void {
     const ctx = this.ctx;
     if (!ctx || !this.dry) return;
@@ -217,38 +221,38 @@ export class WalkAudio {
     const tri = ctx.createOscillator();
     tri.type = 'triangle';
     tri.frequency.value = f;
-    const sub = ctx.createOscillator();
-    sub.type = 'sine';
-    sub.frequency.value = f;
-    const filt = ctx.createBiquadFilter();
-    filt.type = 'lowpass';
-    filt.frequency.setValueAtTime(1800, t);
-    filt.frequency.setTargetAtTime(500, t, 0.08);
+    const up = ctx.createOscillator();
+    up.type = 'triangle';
+    up.frequency.value = f * 2;
+    const upGain = ctx.createGain();
+    upGain.gain.value = 0.18;
     const amp = ctx.createGain();
+    const peak = vel * 0.6;
     amp.gain.setValueAtTime(0, t);
-    amp.gain.linearRampToValueAtTime(vel * 0.9, t + 0.008);
-    amp.gain.setTargetAtTime(vel * 0.5, t + 0.008, 0.25);
-    amp.gain.setTargetAtTime(0, t + dur, 0.07);
-    tri.connect(filt);
-    sub.connect(filt);
-    filt.connect(amp).connect(this.dry);
+    amp.gain.linearRampToValueAtTime(peak, t + 0.01);
+    amp.gain.setTargetAtTime(peak * 0.55, t + 0.01, 0.1);
+    amp.gain.setTargetAtTime(0, t + dur, 0.08);
+    tri.connect(amp);
+    up.connect(upGain).connect(amp);
+    amp.connect(this.dry);
     tri.start(t);
-    sub.start(t);
-    tri.stop(t + dur + 0.5);
-    sub.stop(t + dur + 0.5);
+    up.start(t);
+    tri.stop(t + dur + 0.6);
+    up.stop(t + dur + 0.6);
     this.track(tri);
-    this.track(sub);
+    this.track(up);
   }
 
+  /** Reharm's lo-fi kick: short 5x pitch drop (about 330 to 65 Hz over 30 ms), no sub tail. */
   private kick(t: number, vel: number): void {
     const ctx = this.ctx;
     if (!ctx || !this.dry) return;
     const o = ctx.createOscillator();
-    o.frequency.setValueAtTime(140, t);
-    o.frequency.exponentialRampToValueAtTime(45, t + 0.08);
+    o.frequency.setValueAtTime(330, t);
+    o.frequency.exponentialRampToValueAtTime(65, t + 0.03);
     const g = ctx.createGain();
-    g.gain.setValueAtTime(vel * 0.55, t);
-    g.gain.setTargetAtTime(0, t + 0.01, 0.07);
+    g.gain.setValueAtTime(vel * 0.3, t);
+    g.gain.setTargetAtTime(0, t + 0.01, 0.06);
     o.connect(g).connect(this.dry);
     o.start(t);
     o.stop(t + 0.4);
