@@ -48,8 +48,8 @@ describe('dates', () => {
     expect(localDateKey(new Date(2026, 0, 6, 0, 1))).toBe('2026-01-06');
   });
   it('counts puzzle numbers across DST boundaries', () => {
-    expect(puzzleNumberFor('2026-12-15')).toBe(1);
-    expect(puzzleNumberFor(addDays('2026-12-15', 100))).toBe(101);
+    expect(puzzleNumberFor('2026-12-04')).toBe(1);
+    expect(puzzleNumberFor(addDays('2026-12-04', 100))).toBe(101);
     expect(dayIndex('2027-03-29') - dayIndex('2027-03-27')).toBe(2);
     expect(addDays('2027-10-30', 2)).toBe('2027-11-01');
   });
@@ -173,7 +173,7 @@ describe('generator', () => {
     // A failure here means a generator change would alter puzzles people already played:
     // bump GEN_VERSION and version-gate the change instead of updating this snapshot.
     const sigs = Array.from({ length: 60 }, (_, i) => {
-      const p = generatePuzzle(addDays('2026-12-15', i));
+      const p = generatePuzzle(addDays('2026-12-04', i));
       const body = JSON.stringify([p.chords.map((c) => c.symbol), p.window, p.pins, p.tags, p.solution]);
       return `${p.dateKey} ${hashString(body).toString(16)}`;
     });

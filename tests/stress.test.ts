@@ -6,7 +6,7 @@ import { checkGates, generatePuzzle, keyIndexFor, modelOf } from '../src/engine/
 import { propagationOrder } from '../src/engine/solver';
 import { WEEKDAY_PLANS } from '../src/engine/templates';
 
-const START = '2026-12-15';
+const START = '2026-12-04';
 const DAYS = 365;
 
 describe(`${DAYS} generated days`, () => {

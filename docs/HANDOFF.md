@@ -9,16 +9,16 @@ Ship WALK, the 5th Reharm Daily game: a daily walking-bass logic puzzle (4 bars,
 - 123ecdb audio (Reharm Rhodes samples, bass, pulse).
 - d0c59f4 UI on the redesigned design package (synced from main's uncommitted design/ + public/assets/): two-column studio ≥960px with inspector rail, stacked ≤959px, HTML stamp pills, pins show ◆+letter, HTML interval pills, smart rule flags, gap-accurate black keys, QWERTY/arrow/Enter/Space/Delete/Escape, colour-block share preview, bridge "N/5 today". Reviewed (/code-review medium, 5 fixes). 35 tests. Checked 1280x800, 820x800, 390x844, 360x640.
 - GitHub repo itailiors/walk created (public); main and claude/next-steps-f78628 pushed (see git log).
-- main has 9c18136 (LAUNCH_EPOCH = 2026-12-04, regenerated golden snapshot) that this branch does not have.
+- 9c18136 LAUNCH_EPOCH = 2026-12-04, regenerated golden snapshot.
+- PR #1 merged claude/next-steps-f78628 into main (main's golden snapshot kept); GitHub Pages enabled, live at https://itailiors.github.io/walk/.
 
 ## In progress
-- Branch claude/next-steps-f78628 is not merged into main. No PR yet.
 - Go/no-go paper playtest by Itai (docs/PAPER_DAYS.md).
 
 ## Next 3 steps
-1. Merge: open a PR for claude/next-steps-f78628 into main (resolve against 9c18136; keep main's golden snapshot), then `npm run check`.
-2. `daily:v1:walk` hub record + streak (Done panel shows takes, no streak; bridge counts WALK from its own day state until then), PNG share card from og-share-card.svg.
-3. GitHub Pages deploy + Reharm Daily hub entry before launch 2026-12-04; open every Reharm Lab `?move=<slug>&from=walk` link by hand.
+1. `daily:v1:walk` hub record + streak (Done panel shows takes, no streak; bridge counts WALK from its own day state until then).
+2. PNG share card from og-share-card.svg.
+3. Reharm Daily hub entry before launch 2026-12-04; open every Reharm Lab `?move=<slug>&from=walk` link by hand.
 
 ## Decisions and why
 - Day key never repeats yesterday's: keyIndexFor steps 3–4 through the 7 bass keys.
@@ -30,6 +30,9 @@ Ship WALK, the 5th Reharm Daily game: a daily walking-bass logic puzzle (4 bars,
 - Black keys are placed in CSS (`--kb-f`, `data-edge`, `--kb-gap/--kb-half` per breakpoint in game.css), so resizes need no re-render.
 - On phones, checked SUB/LEAD tags drop their arrow (word stays) so the bar-3 tag clears the right-aligned loop tag. Design deviation; revisit if agy objects.
 - Space during the solve playback is ignored: stopping it would skip onDone and leave the game stuck.
+- LAUNCH_EPOCH in src/engine/date.ts is 2026-12-04 (Fri, launch day); the golden snapshot starts there too. TAVDLE stays in the backlog.
+- Paper days are written by a vitest file (scripts/*.paper.ts via vitest.paper.config.ts) because Node can't run the extensionless TS imports directly.
+- GitHub Pages builds from main via .github/workflows/pages.yml (source: GitHub Actions, enabled 2026-12-02).
 
 ## Gotchas
 - Golden snapshot: running vitest rewrites its line endings; `git checkout tests/__snapshots__` before committing.
