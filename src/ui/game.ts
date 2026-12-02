@@ -28,6 +28,7 @@ import {
 } from './logic';
 import { walkAudio } from '../audio/engine';
 import { shellHtml } from './shell';
+import { writeHubRecord } from './hubRecord';
 import { loadDay, loadPrefs, saveDay, savePrefs, type DayState } from './storage';
 import { ASSETS, WalkVFX } from './vfx';
 
@@ -120,7 +121,23 @@ export function startGame(root: HTMLElement): void {
 
   const locked = (cell: number): boolean => pins.has(cell) || day.hintCells.includes(cell);
   const filled = (): number => day.take.filter((m) => m !== null).length;
-  const persist = (): void => saveDay(dateKey, day);
+  const syncHub = (): void =>
+    writeHubRecord({
+      dateKey,
+      puzzleNo: puzzle.puzzleNo,
+      labMove: puzzle.labMove,
+      status: day.status,
+      tier: day.tier,
+      takesUsed: day.takesUsed,
+      hintsUsed: day.hintsUsed,
+      filled: filled(),
+      pinned: pins.size,
+    });
+  const persist = (): void => {
+    saveDay(dateKey, day);
+    syncHub();
+  };
+  syncHub(); // back-fills the hub record for a day finished before this shipped
 
   let toastTimer = 0;
   function toast(html: string): void {
