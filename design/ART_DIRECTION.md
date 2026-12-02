@@ -14,7 +14,7 @@ WALK is **"the floor everyone stands on"**: an upright bass player's streetwise 
 - **Poured Concrete Chrome (`#D8D5CD` / `#E6E3DC` / `#F4F2EC`):** Cool-warm city sidewalk slabs and expansion joints frame the outer interface. Deliberately distinct from the Hub's yellow parchment (`#F6E9C9`), STEPWISE's drafting paper (`#EFECE3`), REHARM's midnight (`#16181D`), MEND's dark oscilloscope bench, and CHORD TRENCH's abyssal navy (`#03070C`).
 - **Recessed Asphalt Roll Slab (`#21201E`):** Set down inside a rosewood curb border (`inset 0 3px 10px rgba(0,0,0,0.58)`), the 16-beat piano roll reads like fresh sidewalk chalk drawn across dark street asphalt — giving outdoor-ready contrast for every pitch row, note capsule, and interval number.
 - **Satin Rosewood Hardware (`#7A352C` / `#52241E`):** Echoing an upright bass fingerboard and bridge, rosewood frames the piano keybed, marks barlines (`#A8574B`), and anchors engraved fixed **pins**.
-- **Street-Paint Magenta (`#E01B6D` / `#FF4D97`):** One unmistakable pedestrian-signal accent. Reserved strictly for the active beat cursor, chord-tone guide dots, primary `WALK IT` CTA, and the continuous walking line + implied-chord chips when solved.
+- **Street-Paint Magenta (`#E01B6D` / `#FF4D97`, ink `#B51256`):** One unmistakable pedestrian-signal accent. `#E01B6D` (`4.62:1` with `#FFFFFF`) powers primary `WALK IT` CTAs and solved Beat-4 chips; `#FF4D97` illuminates the continuous walk stroke and active cursor on `#21201E` asphalt; `--walk-magenta-ink` (`#B51256`, `>5.4:1`) handles small magenta links and pills on concrete/cards for WCAG AA compliance.
 
 ---
 
@@ -23,7 +23,8 @@ WALK is **"the floor everyone stands on"**: an upright bass player's streetwise 
 1. **Concrete Aggregate (`public/assets/textures/concrete-grain.svg`):** Subtle `120×120` seamless speckle at low opacity on the outer chrome so the concrete feels poured and tactile rather than flat SaaS grey.
 2. **Asphalt Well (`public/assets/textures/asphalt-slab.svg`):** Fine warm-charcoal grain inside the recessed playfield so chalk notes (`#FAF8F4`) appear hand-rubbed onto mineral texture.
 3. **Rosewood Keybed (`public/assets/textures/rosewood-grain.svg`):** Subtle horizontal woodgrain lines behind the tactile piano keys.
-4. **Physical Tactile Depth:** Keys carry `3px` bottom lips (`--walk-shadow-key-white`, `--walk-shadow-key-black`) and depress `translateY(2px)` on pointer contact. Pins look fixed and inlaid; player notes look like rounded chalk pills.
+4. **Texture Restraint & Hairline Hardware:** Aggregate and woodgrain SVGs stay whisper-subtle (`0.04–0.14` opacity) so concrete reads like smooth architectural stone and asphalt reads velvety rather than speckled. Cards use `1px solid rgba(29,27,26,0.11)` hairline dividers and soft elevation (`--walk-shadow-card`), matching sibling Reharm Daily games.
+5. **Reharm Lab Chip & Two-Column Desktop Studio (`≥ 960px`):** The post-solve **Learn Move** card wears the authentic Reharm Lab parchment & ink-blue pill (`#FBF3DF` fill, `#1E2A78` border/ink, `#A52213` red-pen CTA) per `ReharmLab-Dailys/design/bridge-spec.md §3`. On desktop (`1280×800`), the layout expands into a `1120px` two-column studio (Left Instrument Column + `320px` Right Inspector Rail) with zero page scroll.
 
 ---
 

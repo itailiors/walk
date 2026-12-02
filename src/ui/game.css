@@ -1,0 +1,127 @@
+/* Layout glue only. design/preview.css owns the look and the breakpoints (two-column studio
+   ≥ 960px, stacked ≤ 959px, compact ≤ 374px or ≤ 680px tall). This file places the shell on a real
+   page (the design wraps it in its lab chrome) and positions black keys for any window size. */
+#app {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+/* Desktop studio: as tall as the screen allows, never taller than the design's 760px. */
+@media (min-width: 960px) {
+  .walk-shell {
+    height: min(760px, calc(100dvh - 32px));
+    min-height: 0;
+  }
+}
+
+@media (max-width: 959px) {
+  #app {
+    padding: 0;
+    align-items: stretch;
+  }
+  .walk-safe-top,
+  .walk-safe-bottom {
+    display: block;
+  }
+  .walk-safe-top {
+    height: env(safe-area-inset-top, 0px);
+  }
+  .walk-safe-bottom {
+    height: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Long move names ("Approach notes") must not slide under the header buttons on phones. */
+.walk-header-brand {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.walk-puzzle-pill {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.walk-done-lock-pill {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Phones: a checked tag (✓/✗ + arrow + word) on bar 3 runs into the right-aligned loop tag.
+   Once checked, the word already says the direction, so drop the arrow and tighten the pill. */
+@media (max-width: 959px) {
+  .walk-bar-tag:not([data-tag-state="pending"]) {
+    padding: 2px 5px;
+    gap: 2px;
+  }
+  .walk-bar-tag:not([data-tag-state="pending"]) .tag-arrow {
+    display: none;
+  }
+}
+
+/* Mobile toolbar pieces (inline styles in design/preview.html). */
+.walk-cursor-label {
+  font-family: var(--walk-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.walk-toolbar-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.walk-footer-corner {
+  text-align: center;
+  opacity: 0.65;
+}
+
+/* Black keys sit on the gap between two white keys: --kb-f is that boundary's index / white count.
+   Gap and half-width follow the design's black-key widths (30px desktop, 22px phone, 21px compact). */
+.walk-kb-track {
+  --kb-gap: 3px;
+  --kb-half: 15px;
+}
+@media (max-width: 959px) {
+  .walk-kb-track {
+    --kb-gap: 2px;
+    --kb-half: 11px;
+  }
+}
+@media (max-width: 374px), (max-width: 959px) and (max-height: 680px) {
+  .walk-kb-track {
+    --kb-half: 10.5px;
+  }
+}
+.walk-key[data-key-type="black"] {
+  left: calc((100% + var(--kb-gap)) * var(--kb-f) - var(--kb-gap) / 2 - var(--kb-half));
+}
+.walk-key[data-key-type="black"][data-edge="lo"] {
+  left: calc(0px - var(--kb-half));
+}
+.walk-key[data-key-type="black"][data-edge="hi"] {
+  left: calc(100% - var(--kb-half));
+}
+
+/* Selected beat: keep the magenta ring on a pinned or hinted note too. */
+.walk-note.is-selected-beat[data-state] {
+  box-shadow: 0 0 0 2px var(--walk-magenta-glow), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* The design's button classes set display, which beats the UA [hidden] rule. */
+[hidden] {
+  display: none !important;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

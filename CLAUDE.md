@@ -13,6 +13,11 @@ Spec: `docs/SPEC.md` §4. Paper playtest: `docs/PAPER_DAYS.md` (`npm run paper` 
   - `solver.ts` constraint model, cyclic DP count, enumeration, arc consistency, propagation order (hints)
   - `generator.ts` date → puzzle (target line + greedy clues + gates), `checker.ts` rule breaks per cell,
     `labels.ts` note names and the reharm reveal
+- `src/ui/`: game controller on the design shell. `game.ts` (state, render, actions), `logic.ts` (pure: keys, tiers,
+  share text; tested), `vfx.ts` (WalkVFXEngine port), `shell.ts` (markup), `storage.ts` (`walk:v1:*`), `game.css`
+  (layout glue only: page framing, black-key `--kb-*` positions; the design CSS owns the ≥960px two-column studio
+  and the ≤959px stacked layout). `?date=YYYY-MM-DD` previews any day.
+- `src/audio/engine.ts`: Web Audio, no deps. Reharm sound: sampled Rhodes comp (public/assets/samples, CC BY, see CREDITS.md), triangle bass, kick/rim/hat.
 - Golden snapshot pins the first 60 days. If a generator change breaks it, bump `GEN_VERSION` and
   version-gate the change; never just update the snapshot after launch.
 

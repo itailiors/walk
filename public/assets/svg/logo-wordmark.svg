@@ -1,17 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="32" viewBox="0 0 128 32" fill="none">
-  <!-- Engraved sidewalk plaque wordmark: WALK + step cadence dots -->
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="28" viewBox="0 0 118 28" fill="none">
+  <!-- Clean architectural WALK wordmark + street-magenta & rosewood step cadence dots -->
   <g fill="#1D1B1A">
     <!-- W -->
-    <path d="M2 6H7.2L10.4 18.8L13.8 6H18.4L21.8 18.8L25 6H30.2L24.2 26H19.4L16.1 13.8L12.8 26H8L2 6Z"/>
+    <path d="M1 4H6L9.2 16.8L12.6 4H17.2L20.6 16.8L23.8 4H28.8L22.8 24H18L14.9 12L11.8 24H7L1 4Z"/>
     <!-- A -->
-    <path d="M39.5 6H45.1L52.8 26H47.3L45.9 21.8H38.7L37.3 26H31.8L39.5 6ZM40 17.6H44.6L42.3 10.6L40 17.6Z"/>
+    <path d="M37.5 4H43.1L50.8 24H45.3L43.9 19.8H36.7L35.3 24H29.8L37.5 4ZM38 15.6H42.6L40.3 8.6L38 15.6Z"/>
     <!-- L -->
-    <path d="M56.2 6H61.6V21.5H70.4V26H56.2V6Z"/>
+    <path d="M54.2 4H59.6V19.5H68.4V24H54.2V4Z"/>
     <!-- K -->
-    <path d="M74.4 6H79.8V14.4L87.1 6H93.6L85.3 15.2L94.2 26H87.5L81.4 18.4L79.8 20.1V26H74.4V6Z"/>
+    <path d="M72.4 4H77.8V12.4L85.1 4H91.6L83.3 13.2L92.2 24H85.5L79.4 16.4L77.8 18.1V24H72.4V4Z"/>
   </g>
-  <!-- Cadence footprints / step dots -->
-  <circle cx="105" cy="11" r="3.6" fill="#E01B6D"/>
-  <circle cx="115.5" cy="20.5" r="3.6" fill="#7A352C"/>
-  <rect x="2" y="29" width="91" height="2" rx="1" fill="#7A352C" opacity="0.35"/>
+  <!-- Cadence step dots -->
+  <circle cx="101.5" cy="9.5" r="3.2" fill="#E01B6D"/>
+  <circle cx="111" cy="18.5" r="3.2" fill="#7A352C"/>
 </svg>
