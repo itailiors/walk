@@ -275,6 +275,7 @@ export function shellHtml(): string {
       <div id="walk-share-visual" class="walk-share-visual"></div>
       <pre id="walk-share-text" aria-hidden="true" hidden></pre>
       <button type="button" id="btn-copy-share" class="walk-btn-primary">${icon('share', 14)}<span id="copy-share-label">Copy share card</span></button>
+      <button type="button" id="btn-share-png" class="walk-btn-primary">${icon('share', 14)}<span id="share-png-label">Share image (PNG)</span></button>
     </div>
   </div>
 

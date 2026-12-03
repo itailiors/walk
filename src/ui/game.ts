@@ -29,6 +29,7 @@ import {
 import { walkAudio } from '../audio/engine';
 import { shellHtml } from './shell';
 import { writeHubRecord } from './hubRecord';
+import { cardPng } from './shareCard';
 import { loadDay, loadPrefs, saveDay, savePrefs, type DayState } from './storage';
 import { ASSETS, WalkVFX } from './vfx';
 
@@ -827,6 +828,37 @@ export function startGame(root: HTMLElement): void {
       },
       () => toast('Could not copy: your browser blocked the clipboard.'),
     );
+  });
+
+  $('btn-share-png').addEventListener('click', async () => {
+    const label = $('share-png-label');
+    label.textContent = 'Making image…';
+    try {
+      const blob = await cardPng(`${ASSETS}/svg/og-share-card.svg`, {
+        tier: day.tier ?? 'walked-off',
+        weekdayShort: puzzle.weekdayShort,
+        moveName: puzzle.moveName,
+        takesUsed: day.takesUsed,
+        hintsUsed: day.hintsUsed,
+        lastTake: day.results[day.results.length - 1] ?? [],
+        highContrast: prefs.highContrast,
+      });
+      const file = new File([blob], `walk-${puzzle.puzzleNo}.png`, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], text: $('walk-share-text').textContent ?? '' });
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        a.click();
+        window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        toast('Image saved.');
+      }
+    } catch (e) {
+      if ((e as Error)?.name !== 'AbortError') toast('Could not make the image.');
+    } finally {
+      label.textContent = 'Share image (PNG)';
+    }
   });
 
   $$('.walk-tut-key').forEach((k) =>
