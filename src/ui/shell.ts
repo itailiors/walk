@@ -3,6 +3,9 @@
 // desktop rail and the mobile dock/panels use [data-action] so one handler drives both.
 import { ASSETS } from './vfx';
 
+/** Reharm Daily hub: every bridge link goes back to today's sheet. */
+export const HUB_URL = 'https://itailiors.github.io/reharm-daily/';
+
 const icon = (id: string, size: number): string =>
   `<svg width="${size}" height="${size}" aria-hidden="true"><use href="${ASSETS}/svg/icons.svg#icon-${id}"></use></svg>`;
 
@@ -38,7 +41,7 @@ const countdown = (extra = ''): string => `
   </div>`;
 
 const nextCard = (extra = ''): string => `
-  <a class="daily-next-card${extra}" href="#daily-sheet">
+  <a class="daily-next-card${extra}" href="${HUB_URL}">
     <div>
       <div class="daily-next-eyebrow">Up next on today's sheet</div>
       <div class="daily-next-title">Reharm Daily</div>
@@ -57,8 +60,8 @@ export function shellHtml(): string {
   <div class="walk-safe-top"></div>
 
   <nav id="walk-bridge" class="daily-bridge-bar" aria-label="Reharm Daily navigation">
-    <a id="walk-bridge-back" class="daily-back-link" href="#daily-hub"><span aria-hidden="true">←</span><span>Reharm Daily</span></a>
-    <a class="daily-ritual-mini" href="#daily-hub" aria-label="Daily progress">
+    <a id="walk-bridge-back" class="daily-back-link" href="${HUB_URL}"><span aria-hidden="true">←</span><span>Reharm Daily</span></a>
+    <a class="daily-ritual-mini" href="${HUB_URL}" aria-label="Open today's Reharm Daily sheet">
       <span id="walk-bridge-status">0/5 today</span>
       <span id="walk-bridge-dots" class="daily-mini-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </a>
