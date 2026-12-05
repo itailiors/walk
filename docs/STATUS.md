@@ -1,13 +1,13 @@
 ---
-updated: 2026-12-01
+updated: 2026-12-05
 project: Walk
-waiting_on_me: ["Paper-test 2-3 days in docs/PAPER_DAYS.md and give go/no-go", "Try the new studio UI and list any fixes"]
-urgent: ["Launch 2026-12-04: hub entry"]
-autonomous: ["daily:v1:walk record + streak", "PNG share card", "Reharm Daily hub entry"]
-missing: ["daily:v1:walk record and streak", "PNG OG image (agy delivered SVG only)"]
+waiting_on_me: ["Open the 4 Reharm Lab ?move=<slug>&from=walk links by hand", "Phone check: audio and share card on a real device"]
+urgent: []
+autonomous: ["PNG share card"]
+missing: ["PNG OG image (agy delivered SVG only)"]
 assets_pending: []
 analytics: ""
 next_optimize: ""
-links: ["https://github.com/itailiors/walk", "https://itailiors.github.io/walk/"]
+links: ["https://github.com/itailiors/walk", "https://itailiors.github.io/walk/", "https://itailiors.github.io/reharm-daily/"]
 ---
-Studio UI merged to main via PR #1 and deployed to GitHub Pages (https://itailiors.github.io/walk/).
+WALK is launched (LAUNCH_EPOCH 2026-12-04) and live at https://itailiors.github.io/walk/. The hub entry is live on Reharm Daily (hub commit 0c0c02d). Itai skipped the paper test on 2026-12-05 and launched anyway, so docs/PAPER_DAYS.md has no go/no-go.
