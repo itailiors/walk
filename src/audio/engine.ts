@@ -6,6 +6,8 @@ import type { Chord } from '../engine/theory';
 import { mod12 } from '../engine/theory';
 import { ASSETS } from '../ui/vfx';
 
+// Phone speakers are quiet; the compressor keeps peaks in check, so the master can sit higher.
+const MASTER_GAIN = 0.7;
 const midiHz = (m: number): number => 440 * Math.pow(2, (m - 69) / 12);
 const SAMPLE_NOTES = ['C3', 'Eb3', 'Gb3', 'A3', 'C4', 'Eb4', 'Gb4', 'A4', 'C5', 'Eb5', 'Gb5', 'A5'];
 const PC: Record<string, number> = { C: 0, Eb: 3, Gb: 6, A: 9 };
@@ -84,7 +86,7 @@ export class WalkAudio {
 
   setMuted(m: boolean): void {
     this.muted = m;
-    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.4, this.ctx.currentTime, 0.02);
+    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : MASTER_GAIN, this.ctx.currentTime, 0.02);
     if (m) this.stop();
   }
 
@@ -98,7 +100,7 @@ export class WalkAudio {
     comp.threshold.value = -16;
     comp.ratio.value = 3;
     const master = ctx.createGain();
-    master.gain.value = this.muted ? 0 : 0.4;
+    master.gain.value = this.muted ? 0 : MASTER_GAIN;
     const lofi = ctx.createBiquadFilter();
     lofi.type = 'lowpass';
     lofi.frequency.value = 7800;
