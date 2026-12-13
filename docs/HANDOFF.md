@@ -12,13 +12,17 @@ Ship WALK, the 5th Reharm Daily game: a daily walking-bass logic puzzle (4 bars,
 - 9c18136 LAUNCH_EPOCH = 2026-12-04, regenerated golden snapshot.
 - PR #1 merged claude/next-steps-f78628 into main (main's golden snapshot kept); GitHub Pages enabled, live at https://itailiors.github.io/walk/.
 
+- 42b08d4 `daily:v1:walk` hub record + streak. 623d816 bridge links point at the live hub (#3).
+- Reharm Daily hub entry live (repo itailiors/reharm-daily, commit 0c0c02d: games.ts entry, cover, `walk:` storage listener).
+- LAUNCHED. Itai skipped the paper test on 2026-12-05 (planned date 2026-12-04 had passed); docs/PAPER_DAYS.md has no go/no-go and none is needed.
+
 ## In progress
-- Go/no-go paper playtest by Itai (docs/PAPER_DAYS.md).
+- Nothing open for launch.
 
 ## Next 3 steps
-1. `daily:v1:walk` hub record + streak (Done panel shows takes, no streak; bridge counts WALK from its own day state until then).
-2. PNG share card from og-share-card.svg.
-3. Reharm Daily hub entry before launch 2026-12-04; open every Reharm Lab `?move=<slug>&from=walk` link by hand.
+1. PNG share card from og-share-card.svg.
+2. Open every Reharm Lab `?move=<slug>&from=walk` link by hand (tritone-sub, diminished-pivot, backdoor-dominant, secondary-ii-v); the Lab's handling is unverified.
+3. Phone check of audio and share on a real device; watch early plays for boredom (SPEC week-3 test).
 
 ## Decisions and why
 - Day key never repeats yesterday's: keyIndexFor steps 3–4 through the 7 bass keys.
