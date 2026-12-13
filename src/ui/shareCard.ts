@@ -31,10 +31,42 @@ export function cardDetail(info: Pick<CardInfo, 'tier' | 'takesUsed' | 'hintsUse
 }
 
 const STAMP = '★ Pure walk · Fri · Tritone sub';
+const STAMP_FONT = 'font-weight="800" font-size="22">';
 const DETAIL = '1st take · 0 hints';
 const SQUARES = /(?:<rect x="(?:24|56|88|120)" y="62" width="26" height="26" rx="5" fill="#1B8A4B"\/>\s*){4}/;
 
-export function buildCardSvg(template: string, info: CardInfo): string {
+/** Width in px of `text` in the stamp's bold font at `px` size. */
+export type Measure = (text: string, px: number) => number;
+
+/** Stamp box is 388 wide, text starts at x=24: keep 24 px of padding on the right too. */
+export const STAMP_MAX_WIDTH = 340;
+const STAMP_MAX_PX = 22;
+const STAMP_MIN_PX = 16;
+
+/** Fallback when there is no canvas (tests): bold system-ui averages about 0.52 em a character; 0.56 leaves slack. */
+export const estimateWidth: Measure = (text, px) => [...text].length * px * 0.56;
+
+/** Shrink the stamp from 22 px down to 16 px until it fits; past that, cut it with an ellipsis. */
+export function fitStamp(text: string, measure: Measure = estimateWidth): { text: string; px: number } {
+  for (let px = STAMP_MAX_PX; px >= STAMP_MIN_PX; px--) {
+    if (measure(text, px) <= STAMP_MAX_WIDTH) return { text, px };
+  }
+  const chars = [...text];
+  while (chars.length > 1 && measure(`${chars.join('').trimEnd()}…`, STAMP_MIN_PX) > STAMP_MAX_WIDTH) chars.pop();
+  return { text: `${chars.join('').trimEnd()}…`, px: STAMP_MIN_PX };
+}
+
+/** Browser measurer: the same font stack the SVG stamp uses, on a canvas. */
+export function canvasMeasure(): Measure | undefined {
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx) return undefined;
+  return (text, px) => {
+    ctx.font = `800 ${px}px system-ui, sans-serif`;
+    return ctx.measureText(text).width;
+  };
+}
+
+export function buildCardSvg(template: string, info: CardInfo, measure: Measure = estimateWidth): string {
   const pass = info.highContrast ? '#2F6FDB' : '#1B8A4B';
   const fail = info.highContrast ? '#E8820C' : '#C0392B';
   const squares =
@@ -43,8 +75,9 @@ export function buildCardSvg(template: string, info: CardInfo): string {
       .map((ok, i) => `<rect x="${24 + i * 32}" y="62" width="26" height="26" rx="5" fill="${ok ? pass : fail}"/>`)
       .join('\n      ') + '\n      ';
   let svg = template;
-  if (!svg.includes(STAMP) || !svg.includes(DETAIL) || !SQUARES.test(svg)) return template;
-  svg = svg.replace(STAMP, esc(`${cardHeadline(info.tier)} · ${info.weekdayShort} · ${info.moveName}`));
+  if (!svg.includes(STAMP_FONT + STAMP) || !svg.includes(DETAIL) || !SQUARES.test(svg)) return template;
+  const stamp = fitStamp(`${cardHeadline(info.tier)} · ${info.weekdayShort} · ${info.moveName}`, measure);
+  svg = svg.replace(STAMP_FONT + STAMP, `font-weight="800" font-size="${stamp.px}">${esc(stamp.text)}`);
   svg = svg.replace(DETAIL, esc(cardDetail(info)));
   svg = svg.replace(SQUARES, squares);
   return svg;
@@ -79,5 +112,5 @@ export function svgToPng(svg: string): Promise<Blob> {
 export async function cardPng(templateUrl: string, info: CardInfo): Promise<Blob> {
   const res = await fetch(templateUrl);
   if (!res.ok) throw new Error('template fetch failed');
-  return svgToPng(buildCardSvg(await res.text(), info));
+  return svgToPng(buildCardSvg(await res.text(), info, canvasMeasure()));
 }
