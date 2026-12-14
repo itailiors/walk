@@ -1,7 +1,7 @@
 # WALK
 
 Daily walking-bass logic puzzle (Reharm Daily family). Vite + vanilla TypeScript, no runtime deps.
-Spec: `docs/SPEC.md` §4. Paper playtest: `docs/PAPER_DAYS.md` (`npm run paper` regenerates it).
+Spec: `docs/SPEC.md` §4. Paper playtest: `npm run paper` writes `docs/PAPER_DAYS.md` (gitignored: it holds answers, never commit it).
 
 ## Layout
 - `design/` + `public/assets/`: finished visual layer by agy (Direction C, Daylight Sidewalk). Don't restyle.

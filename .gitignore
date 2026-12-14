@@ -3,3 +3,4 @@ dist
 *.log
 design/.vite
 .vite
+docs/PAPER_DAYS.md
