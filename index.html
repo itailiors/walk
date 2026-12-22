@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>WALK · Reharm Daily</title>
+    <meta name="description" content="A daily walking-bass puzzle. Fill 16 beats over four bars of chords, one note a beat, and step into each new chord by a half step. Three takes, no account." />
+    <link rel="canonical" href="https://itailiors.github.io/walk/" />
     <link rel="icon" type="image/svg+xml" href="./assets/svg/favicon.svg" />
     <!-- Link previews. Crawlers need absolute URLs: the site is served at itailiors.github.io/walk/. -->
     <meta property="og:type" content="website" />
@@ -27,7 +29,18 @@
     />
   </head>
   <body>
-    <div id="app"></div>
+    <!-- Text for crawlers and slow or failed script loads; startGame() replaces it with the game. -->
+    <div id="app">
+      <div class="walk-static-intro">
+        <h1>WALK: a daily walking-bass puzzle</h1>
+        <p>
+          You get four bars of chords and 16 beats. Write the bass line, one note a beat: the root on beat 1, chord
+          tones on beats 2 and 3, and a half step into the next chord on beat 4. Some notes are already pinned.
+        </p>
+        <p>You have three takes, and there is a new puzzle every day. It can be played with the sound off.</p>
+        <p>WALK is one of the puzzles on <a href="https://itailiors.github.io/reharm-daily/">Reharm Daily</a>.</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
